@@ -43,8 +43,8 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-12">
           <p className="text-sm text-bone/50 md:col-span-3">Over Saint</p>
           <Reveal as="p" className="text-[1.75rem] leading-[1.2] tracking-tight md:col-span-9 md:text-[3.4vw] md:leading-[1.12]">
-            We zijn een klein bureau en dat houden we zo. Je werkt direct met de mensen die je
-            campagne maken, en we nemen alleen klussen aan waar we zelf zin in hebben.
+            Bij Saint praat je direct met de mensen die je campagne maken. We kiezen creators op wat
+            ze maken en wie ze bereiken, en we zeggen alleen ja als we weten dat we het waar kunnen maken.
           </Reveal>
         </div>
       </section>
