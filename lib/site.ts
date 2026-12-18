@@ -48,10 +48,10 @@ export const services = [
   {
     slug: "contentproductie",
     number: "04",
-    title: "Contentproductie",
-    short: "Foto's en video's voor je socials, gemaakt door creators of door ons.",
-    body: "Van een fotoshoot tot korte video's voor TikTok en Reels. We zorgen dat het eruitziet zoals je merk, en dat je het ook in je eigen kanalen en advertenties mag gebruiken.",
-    points: ["Foto en video", "TikTok en Reels", "Art direction", "Gebruiksrechten geregeld"],
+    title: "Creator content",
+    short: "Foto's en video's voor je eigen socials en advertenties, gemaakt door creators die bij je merk passen.",
+    body: "Wij zoeken de creators die het maken, schrijven de briefing en regelen de afspraken. Zo krijg je foto's en korte video's die passen bij je merk, en mag je ze ook in je eigen kanalen en advertenties gebruiken.",
+    points: ["Foto en video door creators", "TikTok en Reels", "Briefing en feedback", "Gebruiksrechten geregeld"],
   },
 ];
 

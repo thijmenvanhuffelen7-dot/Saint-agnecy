@@ -52,7 +52,7 @@ export default function Contact() {
                   name: "dienst",
                   label: "Waar kunnen we helpen?",
                   type: "select",
-                  options: ["Influencer campagne", "Creator matching", "PR en media", "Contentproductie", "Weet ik nog niet"],
+                  options: ["Influencer campagne", "Creator matching", "PR en media", "Creator content", "Weet ik nog niet"],
                 },
                 {
                   name: "budget",

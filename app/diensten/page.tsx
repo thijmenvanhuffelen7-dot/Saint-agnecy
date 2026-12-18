@@ -6,7 +6,7 @@ import SplitHeading from "@/components/SplitHeading";
 import { services } from "@/lib/site";
 
 const description =
-  "Influencer campagnes, creator matching, PR en media en contentproductie. Dit is wat Saint Agency voor je merk kan doen.";
+  "Influencer campagnes, creator matching, PR en media en creator content. Dit is wat Saint Agency voor je merk kan doen.";
 
 export const metadata: Metadata = {
   title: "Diensten",
