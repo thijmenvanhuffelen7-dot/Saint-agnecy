@@ -43,7 +43,7 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-bone focus:px-4 focus:py-2 focus:text-ink">
         Naar inhoud
       </a>
-      <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-bone/10 bg-ink/90 backdrop-blur-md">
         <div className="container-x flex items-center justify-between py-5 md:py-7">
           <TransitionLink href="/" aria-label="Saint Agency, naar home" className="text-bone">
             <Logo className="text-[1.35rem] md:text-[1.6rem]" />
@@ -60,6 +60,12 @@ export default function Header() {
                 {item.label}
               </TransitionLink>
             ))}
+            <TransitionLink
+              href="/contact"
+              className="link-line text-[0.8rem] uppercase tracking-[0.18em] text-bone"
+            >
+              Gratis analyse
+            </TransitionLink>
           </nav>
 
           <button
@@ -97,7 +103,16 @@ export default function Header() {
             </span>
           ))}
         </nav>
-        <div className="flex flex-col gap-2 text-sm text-bone/60">
+        <div className="flex flex-col gap-4 text-sm text-bone/60">
+          <TransitionLink
+            href="/contact"
+            data-menu-item
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+            className="inline-flex w-fit items-center gap-3 rounded-full bg-bone px-6 py-3 text-sm font-medium text-ink"
+          >
+            Gratis analyse aanvragen
+          </TransitionLink>
           <a href={`mailto:${site.email}`} tabIndex={open ? 0 : -1}>{site.email}</a>
           <a href={site.instagramUrl} tabIndex={open ? 0 : -1} target="_blank" rel="noreferrer">@{site.instagram}</a>
         </div>

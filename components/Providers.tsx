@@ -55,6 +55,12 @@ export default function Providers({ children }: { children: ReactNode }) {
       if (busy.current) return;
       const target = href.split("#")[0] || "/";
       if (target === pathname) {
+        const hash = href.includes("#") ? href.slice(href.indexOf("#")) : "";
+        const el = hash ? document.querySelector(hash) : null;
+        if (el instanceof HTMLElement) {
+          lenisRef.current?.scrollTo(el, { offset: -100 }) ?? el.scrollIntoView();
+          return;
+        }
         lenisRef.current?.scrollTo(0) ?? window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }

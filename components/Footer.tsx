@@ -28,14 +28,14 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="mb-5 text-bone/50">Volg ons</p>
+              <p className="mb-5 text-bone/50">Contact</p>
               <ul className="space-y-3">
+                <li><a href={`mailto:${site.email}`} className="link-line">E-mail</a></li>
                 <li>
                   <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-line">
                     Instagram @{site.instagram}
                   </a>
                 </li>
-                <li><a href={`mailto:${site.email}`} className="link-line">E-mail</a></li>
               </ul>
             </div>
           </div>
