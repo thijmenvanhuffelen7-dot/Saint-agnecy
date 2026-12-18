@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return NextResponse.json({ error: "Geen mailservice ingesteld" }, { status: 501 });
 
-  const kind = data.kind === "creator" ? "Creator-aanmelding" : "Nieuwe aanvraag";
+  const kind = data.kind === "analyse" ? "Aanvraag gratis analyse" : "Nieuwe aanvraag";
   const rows = Object.entries(data)
     .filter(([k]) => !["kind", "website"].includes(k))
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${escape(k)}</td><td>${escape(String(v ?? "")).slice(0, 4000)}</td></tr>`)

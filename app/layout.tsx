@@ -18,7 +18,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Saint Agency | Influencer- en PR-bureau",
+    default: "Saint Agency | E-mailmarketing voor webshops",
     template: "%s | Saint Agency",
   },
   description: site.description,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     siteName: site.name,
     url: "/",
-    title: "Saint Agency | Influencer- en PR-bureau",
+    title: "Saint Agency | E-mailmarketing voor webshops",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   name: site.name,
   url: site.url,
   email: site.email,

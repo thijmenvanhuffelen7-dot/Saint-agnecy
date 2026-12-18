@@ -3,28 +3,30 @@ import Button from "@/components/Button";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
-import { services } from "@/lib/site";
+import { campaigns, processSteps, services } from "@/lib/site";
 
 const description =
-  "Influencer campagnes, creator matching, PR en media en creator content. Dit is wat Saint Agency voor je merk kan doen.";
+  "Welkomstmails, herinneringen bij een verlaten winkelwagen, herhaalaankopen en nieuwsbrieven. Dit is wat Saint Agency voor je webshop doet.";
 
 export const metadata: Metadata = {
-  title: "Diensten",
+  title: "Wat we doen",
   description,
   alternates: { canonical: "/diensten" },
-  openGraph: { title: "Diensten | Saint Agency", description, url: "/diensten" },
+  openGraph: { title: "Wat we doen | Saint Agency", description, url: "/diensten" },
 };
+
+const blocks = [...services, campaigns];
 
 export default function Diensten() {
   return (
     <>
       <PageHero
         title={"Wat we\ndoen"}
-        intro="We doen vier dingen. Je kunt er één kiezen of alles bij ons neerleggen, wat het beste bij je past."
+        intro="Wij bouwen en beheren de e-mails die automatisch verkopen. Plus campagnes en nieuwsbrieven, als je iets te vertellen hebt."
       />
 
       <section className="container-x pb-28 md:pb-44">
-        {services.map((s) => (
+        {blocks.map((s) => (
           <article
             key={s.slug}
             id={s.slug}
@@ -57,17 +59,12 @@ export default function Diensten() {
       <section className="border-t border-bone/10">
         <div className="container-x grid gap-12 py-28 md:grid-cols-12 md:py-40">
           <SplitHeading text={"Hoe het\ngaat"} className="font-display text-[14vw] md:col-span-5 md:text-[6vw]" />
-          <Reveal as="ol" stagger className="grid gap-10 sm:grid-cols-2 md:col-span-6 md:col-start-7">
-            {[
-              ["Kennismaken", "We bellen of drinken koffie en je vertelt wat je wilt bereiken."],
-              ["Voorstel", "Je krijgt binnen een week een plan met namen, planning en kosten."],
-              ["Uitvoeren", "Wij regelen de rest. Jij keurt goed voordat er iets online gaat."],
-              ["Terugkijken", "Na afloop laten we zien wat het heeft opgeleverd en wat we de volgende keer anders doen."],
-            ].map(([t, d], i) => (
-              <li key={t}>
-                <p className="text-sm text-bone/40">0{i + 1}</p>
-                <p className="mt-3 font-display text-4xl">{t}</p>
-                <p className="mt-2 text-bone/60">{d}</p>
+          <Reveal as="ol" stagger className="grid gap-10 md:col-span-6 md:col-start-7">
+            {processSteps.map((step) => (
+              <li key={step.number}>
+                <p className="text-sm text-bone/40">{step.number}</p>
+                <p className="mt-3 font-display text-4xl">{step.title}</p>
+                <p className="mt-2 text-bone/60">{step.body}</p>
               </li>
             ))}
           </Reveal>
@@ -75,9 +72,9 @@ export default function Diensten() {
       </section>
 
       <section className="container-x py-28 text-center md:py-40">
-        <SplitHeading text="Iets in gedachten?" className="font-display text-[14vw] md:text-[9vw]" />
+        <SplitHeading text={"Plan een gratis\nanalyse"} className="font-display text-[12vw] md:text-[7vw]" />
         <Reveal delay={0.2} className="mt-12 flex justify-center">
-          <Button href="/contact">Neem contact op</Button>
+          <Button href="/contact">Gratis analyse aanvragen</Button>
         </Reveal>
       </section>
     </>

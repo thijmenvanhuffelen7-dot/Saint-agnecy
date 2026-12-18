@@ -1,6 +1,6 @@
 # Saint Agency — website
 
-Website van Saint Agency, influencer- en PR-bureau. Gebouwd met Next.js, Tailwind CSS, GSAP en Lenis.
+Website van Saint Agency, e-mailmarketingbureau voor webshops. Gebouwd met Next.js, Tailwind CSS, GSAP en Lenis.
 
 ## Lokaal starten
 
@@ -44,15 +44,15 @@ Zonder instellingen openen de formulieren het mailprogramma van de bezoeker met 
 
 ## Inhoud aanpassen
 
-- Alle teksten, diensten, cases en een eventuele klantquote staan in `lib/site.ts`.
-- Het blok **Werk** (cases) en het **quote**-blok op de homepage verschijnen pas als je ze in `lib/site.ts` invult. Zo staat er nooit nep-inhoud online.
+- Alle teksten, diensten, FAQ, cases en een eventuele klantquote staan in `lib/site.ts`.
+- Het blok **Resultaten** toont een placeholder tot je de eerste case in `lib/site.ts` zet. Zo staat er nooit nep-inhoud online.
 - Foto's bij cases zet je in `public/cases/` (verhouding 4:5, bijvoorbeeld 1200×1500) en verwijs je naar via `image`.
 - De Open Graph-afbeelding (preview bij delen) is `app/opengraph-image.png` (1200×630).
 
 ## Structuur
 
 ```
-app/                 pagina's (home, diensten, voor-creators, contact), SEO, sitemap, API-route
+app/                 pagina's (home, diensten, contact), SEO, sitemap, API-route
 components/          header, footer, cursor, magnetische knoppen, animaties, formulieren
 lib/site.ts          alle content
 public/cases/        afbeeldingen van cases

@@ -2,24 +2,24 @@ import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { site } from "@/lib/site";
+import { analysisFields, site } from "@/lib/site";
 
 const description =
-  "Neem contact op met Saint Agency. Mail naar thijmen@saintagency.nl of stuur een bericht via het formulier.";
+  "Vraag een gratis analyse aan bij Saint Agency. We kijken waar e-mail in je webshop omzet laat liggen.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Gratis analyse",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact | Saint Agency", description, url: "/contact" },
+  openGraph: { title: "Gratis analyse | Saint Agency", description, url: "/contact" },
 };
 
 export default function Contact() {
   return (
     <>
       <PageHero
-        title="Contact"
-        intro="Vertel kort wie je bent en waar je mee bezig bent. Je hoort binnen twee werkdagen van ons."
+        title={"Plan een gratis\nanalyse"}
+        intro="Vertel kort over je shop. We kijken waar e-mail nu omzet laat liggen en je hoort binnen twee werkdagen van ons."
       />
 
       <section className="container-x pb-28 md:pb-44">
@@ -30,10 +30,8 @@ export default function Contact() {
               <a href={`mailto:${site.email}`} className="link-line text-2xl md:text-3xl">{site.email}</a>
             </div>
             <div>
-              <p className="mb-2 text-sm text-bone/50">Instagram</p>
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-line text-2xl md:text-3xl">
-                @{site.instagram}
-              </a>
+              <p className="mb-2 text-sm text-bone/50">Voor wie</p>
+              <p className="text-2xl md:text-3xl">Webshops op Shopify of WooCommerce</p>
             </div>
             <div>
               <p className="mb-2 text-sm text-bone/50">Waar</p>
@@ -41,28 +39,7 @@ export default function Contact() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-7 md:col-start-6">
-            <LeadForm
-              kind="contact"
-              submitLabel="Verstuur bericht"
-              fields={[
-                { name: "naam", label: "Naam", required: true },
-                { name: "email", label: "E-mailadres", type: "email", required: true },
-                { name: "bedrijf", label: "Bedrijf / merk" },
-                {
-                  name: "dienst",
-                  label: "Waar kunnen we helpen?",
-                  type: "select",
-                  options: ["Influencer campagne", "Creator matching", "PR en media", "Creator content", "Weet ik nog niet"],
-                },
-                {
-                  name: "budget",
-                  label: "Indicatie budget",
-                  type: "select",
-                  options: ["Tot € 5.000", "€ 5.000 – € 15.000", "€ 15.000 – € 50.000", "Meer dan € 50.000"],
-                },
-                { name: "bericht", label: "Je bericht", type: "textarea", required: true },
-              ]}
-            />
+            <LeadForm kind="analyse" submitLabel="Gratis analyse aanvragen" fields={analysisFields} />
           </Reveal>
         </div>
       </section>

@@ -3,7 +3,7 @@ import { marquee } from "@/lib/site";
 export default function Marquee() {
   const row = [...marquee, ...marquee];
   return (
-    <section aria-label="Waar we in werken" className="border-y border-bone/10 py-8 md:py-12">
+    <section aria-label="Waar we mee werken" className="border-y border-bone/10 py-8 md:py-12">
       <div className="overflow-hidden">
         <ul className="marquee-track">
           {row.map((b, i) => (

@@ -15,12 +15,12 @@ export type Field = {
 };
 
 type Props = {
-  kind: "contact" | "creator";
+  kind: "contact" | "analyse";
   fields: Field[];
   submitLabel: string;
 };
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 export default function LeadForm({ kind, fields, submitLabel }: Props) {
   const [status, setStatus] = useState<Status>("idle");
@@ -38,10 +38,10 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
       });
       if (res.status === 501) {
         // Nog geen mailservice ingesteld: open het mailprogramma met alles ingevuld.
-        const subject = kind === "creator" ? "Aanmelding creator" : "Nieuwe aanvraag via saintagency.nl";
+        const subject = kind === "analyse" ? "Aanvraag gratis analyse" : "Nieuwe aanvraag via saintagency.nl";
         const body = fields.map((f) => `${f.label}: ${data[f.name] ?? ""}`).join("\n");
         window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus("sent");
+        setStatus("mailto");
         return;
       }
       if (!res.ok) throw new Error();
@@ -52,14 +52,17 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
     }
   }
 
-  if (status === "sent") {
+  if (status === "sent" || status === "mailto") {
     return (
       <div role="status" className="border-t border-bone/15 pt-10">
         <p className="font-display text-5xl md:text-7xl">
-          Dank je<span className="text-saint">.</span>
+          {status === "mailto" ? "Bijna klaar" : "Dank je"}
+          <span className="text-saint">.</span>
         </p>
         <p className="mt-4 max-w-md text-bone/70">
-          Je bericht is binnen. We reageren binnen twee werkdagen.
+          {status === "mailto"
+            ? `Je mailprogramma zou moeten openen met je gegevens. Verstuur die mail, of mail ons direct via ${site.email}.`
+            : "Je bericht is binnen. We reageren binnen twee werkdagen."}
         </p>
       </div>
     );
