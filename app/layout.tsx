@@ -48,6 +48,8 @@ const jsonLd = {
   email: site.email,
   sameAs: [site.instagramUrl],
   areaServed: "NL",
+  vatID: site.btw,
+  identifier: { "@type": "PropertyValue", propertyID: "KvK", value: site.kvk },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

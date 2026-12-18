@@ -50,7 +50,7 @@ export default function Footer() {
 
         <div className="flex flex-col justify-between gap-3 border-t border-bone/10 py-6 text-xs text-mute md:flex-row">
           <p>© {new Date().getFullYear()} Saint Agency. Alle rechten voorbehouden.</p>
-          <p>Influencer- en PR-bureau, Nederland</p>
+          <p>KvK {site.kvk} · btw {site.btw}</p>
         </div>
       </div>
     </footer>

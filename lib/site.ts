@@ -6,6 +6,8 @@ export const site = {
   email: "thijmen@saintagency.nl",
   instagram: "saint.agency",
   instagramUrl: "https://instagram.com/saint.agency",
+  kvk: "97815845",
+  btw: "NL005289760B27",
   description:
     "Saint Agency is een influencer- en PR-bureau uit Nederland. We koppelen merken aan creators en zorgen dat er over je gepraat wordt.",
 };
