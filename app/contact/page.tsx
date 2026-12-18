@@ -5,40 +5,39 @@ import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 const description =
-  "Neem contact op met Saint Agency voor influencer campagnes, PR en contentproductie. Mail thijmen@saintagency.nl of stuur een bericht.";
+  "Neem contact op met Saint Agency. Mail naar thijmen@saintagency.nl of stuur een bericht via het formulier.";
 
 export const metadata: Metadata = {
   title: "Contact",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact — Saint Agency", description, url: "/contact" },
+  openGraph: { title: "Contact | Saint Agency", description, url: "/contact" },
 };
 
 export default function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title={"Laten we\niets maken"}
-        intro="Vertel ons over je merk en je ambitie. We reageren binnen twee werkdagen met een eerlijke eerste blik."
+        title="Contact"
+        intro="Vertel kort wie je bent en waar je mee bezig bent. Je hoort binnen twee werkdagen van ons."
       />
 
       <section className="container-x pb-28 md:pb-44">
         <div className="grid gap-16 md:grid-cols-12">
           <Reveal stagger as="div" className="flex flex-col gap-10 md:col-span-4">
             <div>
-              <p className="eyebrow mb-3">E-mail</p>
+              <p className="mb-2 text-sm text-bone/50">E-mail</p>
               <a href={`mailto:${site.email}`} className="link-line text-2xl md:text-3xl">{site.email}</a>
             </div>
             <div>
-              <p className="eyebrow mb-3">Instagram</p>
+              <p className="mb-2 text-sm text-bone/50">Instagram</p>
               <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-line text-2xl md:text-3xl">
                 @{site.instagram}
               </a>
             </div>
             <div>
-              <p className="eyebrow mb-3">Werkgebied</p>
-              <p className="text-2xl md:text-3xl">Nederland & Europa</p>
+              <p className="mb-2 text-sm text-bone/50">Waar</p>
+              <p className="text-2xl md:text-3xl">Nederland</p>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-7 md:col-start-6">

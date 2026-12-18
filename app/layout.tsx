@@ -18,8 +18,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Saint Agency — Influencer & PR bureau",
-    template: "%s — Saint Agency",
+    default: "Saint Agency | Influencer- en PR-bureau",
+    template: "%s | Saint Agency",
   },
   description: site.description,
   applicationName: site.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     siteName: site.name,
     url: "/",
-    title: "Saint Agency — Influencer & PR bureau",
+    title: "Saint Agency | Influencer- en PR-bureau",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

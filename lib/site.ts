@@ -1,6 +1,4 @@
 // Centrale content van de site. Pas hier teksten, merken en cases aan.
-// LET OP: merknamen, cases en de klantquote hieronder zijn voorbeeldinhoud.
-// Vervang ze door echte klanten (met hun toestemming) voordat je live gaat.
 
 export const site = {
   name: "Saint Agency",
@@ -9,7 +7,7 @@ export const site = {
   instagram: "saint.agency",
   instagramUrl: "https://instagram.com/saint.agency",
   description:
-    "Saint Agency is een influencer- en PR-bureau uit Nederland. Wij verbinden merken met de juiste creators en maken campagnes die blijven hangen.",
+    "Saint Agency is een influencer- en PR-bureau uit Nederland. We koppelen merken aan creators en zorgen dat er over je gepraat wordt.",
 };
 
 export const nav = [
@@ -18,85 +16,57 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
-export const brands = [
-  "Maison Veld",
-  "Nordlicht",
-  "Atelier Roux",
-  "Halcyon",
-  "Studio Oker",
-  "Vanta",
-  "Lumen & Co",
-  "Obsidian",
-];
+// Loopt als band over de homepage. Zodra je echte klanten hebt (met hun toestemming),
+// kun je hier hun namen zetten.
+export const marquee = ["Mode", "Beauty", "Lifestyle", "Food", "Reizen", "Sport", "Muziek", "Tech"];
 
 export const services = [
   {
     slug: "influencer-campagnes",
     number: "01",
     title: "Influencer campagnes",
-    short: "Van concept tot rapportage. Campagnes die voelen als cultuur, niet als reclame.",
-    body: "We bedenken het idee, schrijven de brief, regelen de contracten en sturen de uitvoering tot in detail. Elke campagne krijgt heldere doelen en een eerlijke rapportage achteraf: bereik, engagement en wat het je merk echt heeft opgeleverd.",
-    points: ["Campagneconcept en strategie", "Briefing en contractering", "Planning en contentcontrole", "Rapportage en inzichten"],
+    short: "We bedenken de campagne, zoeken de makers en houden alles strak tot de laatste post online staat.",
+    body: "Jij vertelt wat je wilt bereiken, wij maken er een plan van. Daarna regelen we de briefing, de contracten en de planning, en kijken we alle content na voordat die live gaat. Na afloop krijg je een overzicht van wat het heeft opgeleverd.",
+    points: ["Idee en plan", "Briefing en contracten", "Planning en controle", "Rapportage achteraf"],
   },
   {
     slug: "creator-matching",
     number: "02",
     title: "Creator matching",
-    short: "De juiste stem voor je merk. Gekozen op smaak, data en geloofwaardigheid.",
-    body: "Volgers zeggen weinig. Wij kijken naar publiek, toon, esthetiek en of een creator jouw merk geloofwaardig kan dragen. Je krijgt een korte, scherpe selectie met onderbouwing in plaats van een eindeloze lijst.",
-    points: ["Publieksanalyse", "Esthetische fit", "Shortlist met onderbouwing", "Langlopende ambassadeurs"],
+    short: "Wie past bij je merk? Daar kijken we langer naar dan naar het aantal volgers.",
+    body: "We bekijken wie iemands volgers zijn, hoe iemand praat en wat voor beeld die maakt. Je krijgt een korte lijst met namen en per naam waarom we denken dat het klikt.",
+    points: ["Wie de volgers zijn", "Stijl en toon", "Korte lijst met uitleg", "Vaste ambassadeurs"],
   },
   {
     slug: "pr-en-media",
     number: "03",
     title: "PR en media",
-    short: "Het juiste verhaal bij de juiste redactie. Aandacht die je niet kunt kopen.",
-    body: "We vertalen je merk naar een verhaal dat journalisten willen vertellen. Van persmomenten en seeding tot interviews en events: we zorgen dat je merk op de plekken verschijnt die ertoe doen.",
-    points: ["Persstrategie en verhaallijn", "Product seeding", "Media-relaties", "Events en lanceringen"],
+    short: "We zoeken het verhaal in je merk en brengen het naar redacties die erover willen schrijven.",
+    body: "Persberichten, producten opsturen naar de juiste mensen, interviews regelen of een lancering organiseren. We doen wat nodig is om je merk in de media te krijgen.",
+    points: ["Verhaal en persplan", "Producten seeden", "Contact met redacties", "Events en lanceringen"],
   },
   {
     slug: "contentproductie",
     number: "04",
     title: "Contentproductie",
-    short: "Beeld met smaak. Gemaakt voor social, klaar voor elk kanaal.",
-    body: "Van shoot tot short-form video. We produceren content die past bij je merk en presteert op het platform, met creators of met ons eigen team. Alles in één lijn, zonder concessies aan kwaliteit.",
-    points: ["Fotografie en video", "Short-form voor TikTok en Reels", "Art direction", "Usage rights en whitelisting"],
+    short: "Foto's en video's voor je socials, gemaakt door creators of door ons.",
+    body: "Van een fotoshoot tot korte video's voor TikTok en Reels. We zorgen dat het eruitziet zoals je merk, en dat je het ook in je eigen kanalen en advertenties mag gebruiken.",
+    points: ["Foto en video", "TikTok en Reels", "Art direction", "Gebruiksrechten geregeld"],
   },
 ];
 
-export const cases = [
-  {
-    client: "Maison Veld",
-    title: "Een zomercollectie die uitverkocht in 9 dagen",
-    tag: "Influencer campagne",
-    image: "/cases/case-1.jpg",
-    stat: "9 dagen",
-  },
-  {
-    client: "Nordlicht",
-    title: "2,4 miljoen views met twaalf creators",
-    tag: "Creator matching",
-    image: "/cases/case-2.jpg",
-    stat: "2,4M",
-  },
-  {
-    client: "Atelier Roux",
-    title: "Van onbekend naar de Volkskrant in één seizoen",
-    tag: "PR en media",
-    image: "/cases/case-3.jpg",
-    stat: "38 publicaties",
-  },
-  {
-    client: "Halcyon",
-    title: "Een merkfilm gemaakt voor de feed",
-    tag: "Contentproductie",
-    image: "/cases/case-4.jpg",
-    stat: "+310% engagement",
-  },
-];
+// Cases. Zet hier je echte werk neer. Een afbeelding is optioneel:
+// zet een foto (4:5) in public/cases/ en vul `image` in, bijvoorbeeld "/cases/naam.jpg".
+export type Case = { client: string; title: string; tag: string; year: string; image?: string };
 
+// Zolang deze lijst leeg is, wordt het blok "Werk" op de homepage niet getoond.
+// Voorbeeld:
+// { client: "Merknaam", title: "Lancering van de zomercollectie", tag: "Influencer campagne", year: "2026", image: "/cases/merknaam.jpg" },
+export const cases: Case[] = [];
+
+// Zet hier een echte quote van een klant (met toestemming). Laat `text` leeg om het blok te verbergen.
 export const quote = {
-  text: "Saint begreep ons merk sneller dan wij het zelf konden uitleggen. Geen ruis, alleen resultaat.",
-  author: "Sophie de Wit",
-  role: "Head of Brand, Maison Veld",
+  text: "",
+  author: "",
+  role: "",
 };

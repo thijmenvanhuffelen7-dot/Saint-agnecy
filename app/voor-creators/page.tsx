@@ -5,39 +5,37 @@ import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 
 const description =
-  "Creator en op zoek naar samenwerkingen met merken die bij je passen? Meld je aan bij Saint Agency: eerlijke deals, sterke merken en persoonlijke begeleiding.";
+  "Ben je creator en wil je samenwerken met merken die bij je passen? Meld je aan bij Saint Agency.";
 
 export const metadata: Metadata = {
   title: "Voor creators",
   description,
   alternates: { canonical: "/voor-creators" },
-  openGraph: { title: "Voor creators — Saint Agency", description, url: "/voor-creators" },
+  openGraph: { title: "Voor creators | Saint Agency", description, url: "/voor-creators" },
 };
 
 const reasons = [
-  ["Merken die bij je passen", "We matchen op smaak en publiek. Je zegt alleen ja tegen samenwerkingen waar je achter staat."],
-  ["Eerlijke deals", "Duidelijke afspraken, transparante tarieven en betaling op tijd. Altijd."],
-  ["Creatieve vrijheid", "Jij kent je publiek het best. Onze briefs geven richting, geen keurslijf."],
-  ["Persoonlijke begeleiding", "Eén vast aanspreekpunt dat met je meedenkt over groei, tarieven en kansen."],
+  ["Merken die passen", "We vragen je alleen voor samenwerkingen die bij jou en je volgers passen. Nee zeggen mag altijd."],
+  ["Duidelijke afspraken", "Je weet vooraf wat je moet maken, wat je ervoor krijgt en wanneer je betaald wordt."],
+  ["Ruimte voor je eigen stijl", "Jij weet hoe je volgers reageren. We geven een richting mee, de rest laten we aan jou."],
+  ["Eén vast contact", "Je hebt één persoon bij ons die je kunt appen, ook als het even niet om een deal gaat."],
 ];
 
 export default function VoorCreators() {
   return (
     <>
       <PageHero
-        eyebrow="Voor creators"
-        title={"Jouw stem,\nons netwerk"}
-        intro="We werken met een selecte groep creators die iets te zeggen hebben. Geen massa, wel de beste merken en echte aandacht voor jouw groei."
+        title={"Voor\ncreators"}
+        intro="We bouwen aan een vaste groep creators en zoeken mensen met een eigen stijl. Het aantal volgers maakt ons minder uit dan wat je maakt."
       />
 
       <section className="container-x pb-28 md:pb-40">
         <div className="grid gap-12 md:grid-cols-12">
-          <p className="eyebrow md:col-span-3">(Waarom Saint)</p>
+          <p className="text-sm text-bone/50 md:col-span-3">Waarom met ons</p>
           <Reveal as="ul" stagger className="grid gap-px overflow-hidden bg-bone/10 sm:grid-cols-2 md:col-span-9">
             {reasons.map(([t, d], i) => (
               <li key={t} className="bg-ink p-8 md:p-12">
-                <p className="text-sm text-mute">0{i + 1}</p>
-                <p className="mt-10 font-display text-4xl md:text-5xl">{t}</p>
+                <p className="font-display text-4xl md:text-5xl">{t}</p>
                 <p className="mt-4 max-w-sm text-bone/60">{d}</p>
               </li>
             ))}
@@ -48,10 +46,10 @@ export default function VoorCreators() {
       <section id="aanmelden" className="border-t border-bone/10">
         <div className="container-x grid gap-14 py-28 md:grid-cols-12 md:py-40">
           <div className="md:col-span-4">
-            <SplitHeading text={"Meld je\naan"} dot className="font-display text-[18vw] md:text-[7vw]" />
+            <SplitHeading text={"Meld je\naan"} className="font-display text-[18vw] md:text-[7vw]" />
             <Reveal as="p" className="mt-8 max-w-sm text-bone/60">
-              Vertel ons wie je bent en wat je maakt. We bekijken elke aanmelding persoonlijk en laten
-              binnen twee weken van ons horen.
+              Vertel wie je bent en wat je maakt. We lezen alles zelf en je hoort binnen twee weken
+              van ons.
             </Reveal>
           </div>
           <Reveal className="md:col-span-7 md:col-start-6">

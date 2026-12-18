@@ -59,7 +59,7 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
           Dank je<span className="text-saint">.</span>
         </p>
         <p className="mt-4 max-w-md text-bone/70">
-          We hebben je bericht ontvangen en reageren binnen twee werkdagen.
+          Je bericht is binnen. We reageren binnen twee werkdagen.
         </p>
       </div>
     );
@@ -115,7 +115,7 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
 
       <div className="flex flex-col items-start gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
         <p className="max-w-sm text-sm text-bone/50">
-          We gebruiken je gegevens alleen om contact met je op te nemen.
+          We gebruiken je gegevens alleen om je terug te mailen.
         </p>
         <Magnetic>
           <button
