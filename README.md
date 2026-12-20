@@ -44,25 +44,21 @@ Zonder instellingen openen de formulieren het mailprogramma van de bezoeker met 
 
 ## Inhoud aanpassen
 
-- Alle teksten, diensten, FAQ, cases en een eventuele klantquote staan in `lib/site.ts`.
-- Het blok **Resultaten** toont een placeholder tot je de eerste case in `lib/site.ts` zet. Zo staat er nooit nep-inhoud online.
-- Foto's bij cases zet je in `public/cases/` (verhouding 4:5, bijvoorbeeld 1200×1500) en verwijs je naar via `image`.
+- Lijsten (diensten, stappen, voor wie, FAQ, formulieropties) staan in `lib/site.ts`.
+- Koppen en lopende tekst per sectie staan in `app/page.tsx`.
+- Kleuren en lettertypes staan bovenaan `app/globals.css` (`--green`, `--bg`, enzovoort).
 - De Open Graph-afbeelding (preview bij delen) is `app/opengraph-image.png` (1200×630).
 
 ## Structuur
 
 ```
-app/                 pagina's (home, diensten, contact), SEO, sitemap, API-route
-components/          header, footer, cursor, magnetische knoppen, animaties, formulieren
-lib/site.ts          alle content
-public/cases/        afbeeldingen van cases
+app/                 homepage (één pagina), 404, SEO, sitemap, API-route voor het formulier
+components/          header, footer, logo, FAQ, formulier, scroll-animatie
+lib/site.ts          content
 ```
+
+`/diensten` en `/contact` sturen door naar de juiste sectie op de homepage.
 
 ## Animaties
 
-- Koppen schuiven woord voor woord omhoog (bij laden en bij scrollen)
-- Smooth scrolling met Lenis, elementen faden in met GSAP ScrollTrigger
-- Custom cursor (blauwe stip) die groeit boven links en knoppen, alleen op apparaten met muis
-- Magnetische knoppen, hover-zoom op cases, oneindige marquee
-- Zwarte fade tussen pagina's en lichte film grain
-- Met `prefers-reduced-motion` staan alle bewegingen uit
+Rustig: blokken komen zacht omhoog als ze in beeld scrollen. Met `prefers-reduced-motion` staat dat uit.
