@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
-    return [{ source: "/voor-creators", destination: "/", permanent: true }];
+    return [
+      { source: "/voor-creators", destination: "/", permanent: true },
+      { source: "/diensten", destination: "/#wat-we-doen", permanent: true },
+      { source: "/contact", destination: "/#start", permanent: true },
+    ];
   },
 };
 

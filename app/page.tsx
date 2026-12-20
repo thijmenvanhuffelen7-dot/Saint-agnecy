@@ -1,17 +1,6 @@
-import type { Metadata } from "next";
-import Button from "@/components/Button";
-import CaseCard from "@/components/CaseCard";
 import Faq from "@/components/Faq";
 import LeadForm from "@/components/LeadForm";
-import Marquee from "@/components/Marquee";
-import Reveal from "@/components/Reveal";
-import SplitHeading from "@/components/SplitHeading";
-import TransitionLink from "@/components/TransitionLink";
-import { analysisFields, audience, campaigns, cases, faqs, processSteps, quote, services, site } from "@/lib/site";
-
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+import { audience, faqs, services, site, steps } from "@/lib/site";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -29,195 +18,202 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 md:pb-14">
-        <div className="container-x">
-          <SplitHeading
-            as="h1"
-            trigger="load"
-            dot
-            text={"Meer omzet uit\nde klanten die\nje al hebt."}
-            className="font-display text-[13vw] md:text-[8.4vw]"
-          />
-
-          <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
-            <p
-              className="load-fade max-w-xl text-lg leading-relaxed text-bone/75 md:col-span-6 md:text-xl"
-              style={{ animationDelay: "0.55s" }}
-            >
-              Wij bouwen en beheren de e-mails die automatisch verkopen: welkomstmails, verlaten
-              winkelwagens, herhaalaankopen.
+      <section id="top" className="hero">
+        <div className="wrap">
+          <p className="eyebrow">E-mailmarketing voor webshops</p>
+          <h1>
+            Meer omzet uit <em>je eigen klanten.</em>
+          </h1>
+          <div className="hero-lead">
+            <p className="lead">
+              <b>De meeste webshops halen 20 tot 30% van hun omzet uit e-mail.</b> Toch blijft het vaak
+              liggen: geen welkomstmail, geen herinnering bij een volle winkelwagen, geen mail als een klant
+              al maanden niets kocht.
             </p>
-            <div className="load-fade flex flex-wrap gap-3 md:col-span-6 md:justify-end" style={{ animationDelay: "0.7s" }}>
-              <Button href="/contact">Gratis analyse aanvragen</Button>
-            </div>
+            <p className="lead">
+              Saint Agency bouwt en beheert de e-mails die dat wél doen.{" "}
+              <b>Automatisch, in jouw toon, en zonder dat jij er elke week mee bezig bent.</b>
+            </p>
           </div>
-        </div>
-      </section>
-
-      <Marquee />
-
-      {/* ---------- Probleem ---------- */}
-      <section id="probleem" className="container-x py-28 md:py-44">
-        <div className="grid gap-10 md:grid-cols-12">
-          <p className="text-sm text-bone/50 md:col-span-3">Het probleem</p>
-          <div className="md:col-span-9">
-            <Reveal as="p" className="text-[1.75rem] leading-[1.2] tracking-tight md:text-[3.4vw] md:leading-[1.12]">
-              De meeste webshops halen 20 tot 30% van hun omzet uit e-mail. Toch laten veel shops dat
-              liggen, omdat er geen of slechte automatische mails zijn.
-            </Reveal>
-            <Reveal as="p" delay={0.12} className="mt-10 max-w-2xl text-lg leading-relaxed text-bone/65">
-              Geen welkomstmail na een inschrijving. Geen herinnering als iemand iets in de
-              winkelwagen laat liggen. Geen mail als een klant al een tijd niets heeft gekocht. Dat
-              is omzet van mensen die je shop al kennen.
-            </Reveal>
+          <a href="#start" className="btn p">
+            Gratis analyse aanvragen
+          </a>
+          <div className="builtfor">
+            <span>Werkt met</span>
+            <b>Klaviyo</b>
+            <b>Shopify</b>
+            <b>WooCommerce</b>
           </div>
         </div>
       </section>
 
       {/* ---------- Wat we doen ---------- */}
-      <section id="diensten" className="container-x pb-28 md:pb-44">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
-          <SplitHeading text="Wat we doen" className="font-display text-[14vw] md:text-[8vw]" />
-          <Reveal>
-            <Button href="/diensten" variant="outline">
-              Alles over onze aanpak
-            </Button>
-          </Reveal>
-        </div>
-        <ul className="border-t border-bone/15">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <TransitionLink
-                href={`/diensten#${s.slug}`}
-                className="group grid grid-cols-12 items-baseline gap-4 border-b border-bone/15 py-8 md:py-12"
-              >
-                <span className="col-span-2 text-sm text-bone/40 md:col-span-1">{s.number}</span>
-                <span className="col-span-10 font-display text-[9vw] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4 md:col-span-6 md:text-[5vw]">
-                  {s.title}
+      <section id="wat-we-doen" className="green">
+        <div className="wrap">
+          <p className="eyebrow">Wat we doen</p>
+          <h2 className="rise">
+            Geen losse mailtjes. <br />
+            <em>Een systeem dat elke dag verkoopt.</em>
+          </h2>
+          <p className="lead rise" style={{ marginTop: 26 }}>
+            Wij schrijven, bouwen en koppelen de mails in Klaviyo. Ze gaan vanzelf de deur uit, bij elke
+            nieuwe inschrijver, elke verlaten winkelwagen en elke klant die stil valt.
+          </p>
+          <ul className="diensten rise">
+            {services.map((s) => (
+              <li key={s}>
+                <span className="tick" aria-hidden>
+                  ✓
                 </span>
-                <span className="col-span-10 col-start-3 max-w-sm text-bone/60 md:col-span-5 md:col-start-8">
-                  {s.short}
-                </span>
-              </TransitionLink>
-            </li>
-          ))}
-        </ul>
-        <Reveal className="mt-12 grid gap-6 border border-bone/15 p-8 md:mt-16 md:grid-cols-12 md:p-12">
-          <p className="text-sm text-bone/40 md:col-span-1">{campaigns.number}</p>
-          <div className="md:col-span-5">
-            <h3 className="font-display text-4xl md:text-5xl">{campaigns.title}</h3>
+                {s}
+              </li>
+            ))}
+          </ul>
+          <div className="quote rise">
+            <p>Klanten die al bij je kochten, zijn je goedkoopste omzet. Wij zorgen dat ze terugkomen.</p>
+            <a href="#start" className="btn p mobile-full">
+              Gratis analyse
+            </a>
           </div>
-          <p className="text-lg leading-relaxed text-bone/65 md:col-span-6">{campaigns.short}</p>
-        </Reveal>
+        </div>
       </section>
 
       {/* ---------- Werkwijze ---------- */}
-      <section id="werkwijze" className="border-t border-bone/10">
-        <div className="container-x py-28 md:py-44">
-          <SplitHeading text="Werkwijze" className="mb-14 font-display text-[14vw] md:mb-20 md:text-[8vw]" />
-          <Reveal as="ol" stagger className="grid gap-12 md:grid-cols-3 md:gap-10">
-            {processSteps.map((step) => (
-              <li key={step.number}>
-                <p className="text-sm text-bone/40">{step.number}</p>
-                <p className="mt-4 font-display text-4xl md:text-5xl">{step.title}</p>
-                <p className="mt-4 leading-relaxed text-bone/60">{step.body}</p>
+      <section id="werkwijze" className="sec-white">
+        <div className="wrap">
+          <div className="onb-kop">
+            <div>
+              <p className="eyebrow">Werkwijze</p>
+              <h2 className="rise">
+                Jij runt je shop. <br />
+                <em>Wij doen de mails.</em>
+              </h2>
+              <p className="lead rise">
+                Geen lange trajecten en geen stapels formulieren. We beginnen met een gratis analyse, schrijven
+                en bouwen alles zelf, en jij keurt goed voordat er iets live gaat. Daarna houden we het bij.
+              </p>
+            </div>
+            <div className="env rise" aria-hidden>
+              <div className="wax">
+                <span>S</span>
+              </div>
+            </div>
+          </div>
+          <ol className="onb rise">
+            {steps.map((s, i) => (
+              <li key={s.title} className={s.live ? "live" : undefined}>
+                <span className="n">{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
               </li>
             ))}
-          </Reveal>
+          </ol>
+          <div className="mt-cta">
+            <a href="#start" className="btn p">
+              Gratis analyse aanvragen
+            </a>
+          </div>
         </div>
       </section>
 
       {/* ---------- Voor wie ---------- */}
-      <section id="voor-wie" className="bg-bone py-28 text-ink md:py-44">
-        <div className="container-x grid gap-12 md:grid-cols-12">
-          <p className="text-sm text-ink/50 md:col-span-3">Voor wie</p>
-          <div className="md:col-span-9">
-            <SplitHeading text={audience.title} className="font-display text-[12vw] md:text-[5.4vw]" />
-            <Reveal as="p" className="mt-10 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
-              {audience.intro}
-            </Reveal>
-            <Reveal as="ul" stagger className="mt-14 grid gap-px overflow-hidden bg-ink/10 sm:grid-cols-2">
-              {audience.points.map(([label, value]) => (
-                <li key={label} className="bg-bone p-8 md:p-10">
-                  <p className="text-sm text-ink/45">{label}</p>
-                  <p className="mt-3 text-2xl tracking-tight md:text-3xl">{value}</p>
-                </li>
-              ))}
-            </Reveal>
+      <section id="voor-wie">
+        <div className="wrap who">
+          <div>
+            <p className="eyebrow">Voor wie</p>
+            <h2 className="rise">
+              Voor webshops <em>die al verkopen.</em>
+            </h2>
+            <p className="lead rise">
+              Groot genoeg om e-mail serieus te laten werken. Klein genoeg om het zelf niet allemaal bij te
+              houden.
+            </p>
+            <div className="capbox rise">
+              <p className="big">
+                €10k <em>tot</em> €100k
+              </p>
+              <p>Omzet per maand. Daar past onze aanpak het beste bij.</p>
+            </div>
+          </div>
+          <ul className="list rise">
+            {audience.fit.map(([title, body]) => (
+              <li key={title}>
+                <span className="tick" aria-hidden>
+                  ✓
+                </span>
+                <div>
+                  <b>{title}</b>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+            {audience.noFit.map(([title, body]) => (
+              <li key={title}>
+                <span className="tick no" aria-hidden>
+                  ✕
+                </span>
+                <div>
+                  <b>{title}</b>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Vragen ---------- */}
+      <section id="vragen" className="sec-white">
+        <div className="wrap faq-grid">
+          <div>
+            <p className="eyebrow">Vragen</p>
+            <h2 className="rise">
+              Goed om te <em>weten.</em>
+            </h2>
+            <p className="lead rise">
+              Staat je vraag er niet bij? Mail naar <a href={`mailto:${site.email}`} style={{ color: "var(--green)" }}>{site.email}</a>.
+            </p>
+          </div>
+          <div className="rise">
+            <Faq items={faqs} />
           </div>
         </div>
       </section>
 
-      {/* ---------- Resultaten ---------- */}
-      <section id="resultaten" className="container-x py-28 md:py-44">
-        <SplitHeading text="Resultaten" className="mb-14 font-display text-[14vw] md:mb-20 md:text-[8vw]" />
-        {cases.length > 0 ? (
-          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 md:gap-y-24">
-            {cases.map((c, i) => (
-              <Reveal key={c.client + c.title} className={i % 2 === 1 ? "md:mt-40" : ""}>
-                <CaseCard {...c} />
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <Reveal className="border border-bone/15 p-8 md:p-16">
-            <p className="text-sm text-bone/50">Eerste case</p>
-            <p className="mt-5 font-display text-[12vw] md:text-[5vw]">Binnenkort</p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-bone/65">
-              Hier komt het eerste resultaat van een webshop. Tot die tijd laten we in de gratis
-              analyse zien waar e-mail bij jou nu omzet laat liggen.
-            </p>
-            <div className="mt-10">
-              <Button href="/contact">Gratis analyse aanvragen</Button>
+      {/* ---------- Start ---------- */}
+      <section id="start">
+        <div className="wrap start">
+          <div>
+            <p className="eyebrow">Gratis analyse</p>
+            <h2>
+              Benieuwd wat er blijft liggen? <em>Vraag het aan.</em>
+            </h2>
+            <p className="lead">Vertel kort over je shop. Je hoort binnen twee werkdagen van ons.</p>
+            <div className="promise">
+              <div>
+                <span className="n">1</span>
+                <div>
+                  <h4>We bekijken je shop</h4>
+                  <p>Je huidige mails, je lijst en waar klanten afhaken.</p>
+                </div>
+              </div>
+              <div>
+                <span className="n">2</span>
+                <div>
+                  <h4>Je krijgt een helder beeld</h4>
+                  <p>Wat e-mail voor jou kan opleveren, in gewone taal.</p>
+                </div>
+              </div>
+              <div>
+                <span className="n">3</span>
+                <div>
+                  <h4>Jij beslist</h4>
+                  <p>Een voorstel met een vast maandbedrag. Je zit nergens aan vast.</p>
+                </div>
+              </div>
             </div>
-          </Reveal>
-        )}
-      </section>
-
-      {/* ---------- Quote (alleen zichtbaar als er een echte quote in lib/site.ts staat) ---------- */}
-      {quote.text && (
-        <section className="bg-bone py-28 text-ink md:py-44">
-          <figure className="container-x grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-9 md:col-start-3">
-              <Reveal as="blockquote" className="text-[1.9rem] leading-[1.15] tracking-tight md:text-[3.6vw] md:leading-[1.08]">
-                “{quote.text}”
-              </Reveal>
-              <Reveal as="figcaption" delay={0.15} className="mt-10 text-sm">
-                <strong className="font-medium">{quote.author}</strong>
-                {quote.role && <span className="text-ink/55">, {quote.role}</span>}
-              </Reveal>
-            </div>
-          </figure>
-        </section>
-      )}
-
-      {/* ---------- FAQ ---------- */}
-      <section id="faq" className="container-x pb-28 md:pb-44">
-        <SplitHeading text="Veelgestelde vragen" className="mb-14 font-display text-[12vw] md:mb-20 md:text-[6.5vw]" />
-        <Faq items={faqs} />
-      </section>
-
-      {/* ---------- CTA + formulier ---------- */}
-      <section id="analyse" className="border-t border-bone/10">
-        <div className="container-x grid gap-14 py-28 md:grid-cols-12 md:py-40">
-          <div className="md:col-span-5">
-            <SplitHeading text={"Plan een gratis\nanalyse"} className="font-display text-[14vw] md:text-[5.6vw]" />
-            <Reveal as="p" className="mt-8 max-w-md text-lg leading-relaxed text-bone/65">
-              Vertel kort over je shop. We kijken waar e-mail nu omzet laat liggen en je hoort
-              binnen twee werkdagen van ons.
-            </Reveal>
-            <Reveal delay={0.15} className="mt-8">
-              <p className="text-bone/60">
-                Of mail direct naar{" "}
-                <a href={`mailto:${site.email}`} className="link-line text-bone">
-                  {site.email}
-                </a>
-              </p>
-            </Reveal>
           </div>
-          <Reveal delay={0.1} className="md:col-span-7">
-            <LeadForm kind="analyse" submitLabel="Gratis analyse aanvragen" fields={analysisFields} />
-          </Reveal>
+          <LeadForm />
         </div>
       </section>
     </>

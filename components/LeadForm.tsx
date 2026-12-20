@@ -1,29 +1,23 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { site } from "@/lib/site";
-import Magnetic from "./Magnetic";
-
-export type Field = {
-  name: string;
-  label: string;
-  type?: "text" | "email" | "url" | "tel" | "textarea" | "select";
-  required?: boolean;
-  options?: string[];
-  placeholder?: string;
-  full?: boolean;
-};
-
-type Props = {
-  kind: "contact" | "analyse";
-  fields: Field[];
-  submitLabel: string;
-};
+import { useRef, useState, type FormEvent } from "react";
+import { platforms, revenueOptions, site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-export default function LeadForm({ kind, fields, submitLabel }: Props) {
+const labels: Record<string, string> = {
+  naam: "Naam",
+  email: "E-mailadres",
+  webshop: "Webshop",
+  telefoon: "Telefoon",
+  platform: "Platform",
+  omzet: "Omzet per maand",
+  bericht: "Bericht",
+};
+
+export default function LeadForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const doneRef = useRef<HTMLDivElement>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,19 +28,22 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, ...data }),
+        body: JSON.stringify({ kind: "analyse", ...data }),
       });
       if (res.status === 501) {
         // Nog geen mailservice ingesteld: open het mailprogramma met alles ingevuld.
-        const subject = kind === "analyse" ? "Aanvraag gratis analyse" : "Nieuwe aanvraag via saintagency.nl";
-        const body = fields.map((f) => `${f.label}: ${data[f.name] ?? ""}`).join("\n");
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const body = Object.entries(labels)
+          .map(([k, l]) => `${l}: ${data[k] ?? ""}`)
+          .join("\n");
+        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Aanvraag gratis analyse")}&body=${encodeURIComponent(body)}`;
         setStatus("mailto");
-        return;
+      } else if (res.ok) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        throw new Error();
       }
-      if (!res.ok) throw new Error();
-      form.reset();
-      setStatus("sent");
+      requestAnimationFrame(() => doneRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }));
     } catch {
       setStatus("error");
     }
@@ -54,87 +51,101 @@ export default function LeadForm({ kind, fields, submitLabel }: Props) {
 
   if (status === "sent" || status === "mailto") {
     return (
-      <div role="status" className="border-t border-bone/15 pt-10">
-        <p className="font-display text-5xl md:text-7xl">
-          {status === "mailto" ? "Bijna klaar" : "Dank je"}
-          <span className="text-saint">.</span>
+      <div ref={doneRef} role="status" className="form klaar">
+        <p className="eyebrow">{status === "mailto" ? "Bijna klaar" : "Ontvangen"}</p>
+        <p className="big">
+          {status === "mailto" ? (
+            <>
+              Nog één <em>klik.</em>
+            </>
+          ) : (
+            <>
+              Dank je, we hebben <em>het.</em>
+            </>
+          )}
         </p>
-        <p className="mt-4 max-w-md text-bone/70">
+        <p>
           {status === "mailto"
-            ? `Je mailprogramma zou moeten openen met je gegevens. Verstuur die mail, of mail ons direct via ${site.email}.`
-            : "Je bericht is binnen. We reageren binnen twee werkdagen."}
+            ? `Je mailprogramma opent met je gegevens erin. Verstuur die mail, of mail ons direct via ${site.email}.`
+            : "Je aanvraag is binnen. Je hoort binnen twee werkdagen van ons."}
         </p>
       </div>
     );
   }
 
-  const input =
-    "peer w-full border-0 border-b border-bone/20 bg-transparent px-0 pb-3 pt-7 text-lg text-bone outline-none transition-colors placeholder:text-transparent focus:border-saint";
-  const label =
-    "pointer-events-none absolute left-0 top-7 text-bone/50 transition-all duration-300 peer-focus:top-0 peer-focus:text-xs peer-focus:tracking-[0.18em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.18em]";
-
   return (
-    <form onSubmit={onSubmit} className="grid gap-x-10 gap-y-8 md:grid-cols-2" noValidate={false}>
+    <form onSubmit={onSubmit} className="form">
       {/* Honeypot tegen spam */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      {fields.map((f) => {
-        const id = `${kind}-${f.name}`;
-        const wrap = `relative ${f.full || f.type === "textarea" ? "md:col-span-2" : ""}`;
-        if (f.type === "select") {
-          return (
-            <div key={f.name} className={wrap}>
-              <label htmlFor={id} className="mb-2 block text-xs uppercase tracking-[0.18em] text-bone/50">
-                {f.label}
-              </label>
-              <select
-                id={id}
-                name={f.name}
-                required={f.required}
-                defaultValue=""
-                className="w-full appearance-none border-0 border-b border-bone/20 bg-transparent px-0 pb-3 pt-2 text-lg text-bone outline-none focus:border-saint"
-              >
-                <option value="" disabled className="bg-ink">Maak een keuze</option>
-                {f.options?.map((o) => (
-                  <option key={o} value={o} className="bg-ink">{o}</option>
-                ))}
-              </select>
-            </div>
-          );
-        }
-        return (
-          <div key={f.name} className={wrap}>
-            {f.type === "textarea" ? (
-              <textarea id={id} name={f.name} required={f.required} rows={4} placeholder={f.label} className={`${input} resize-none`} />
-            ) : (
-              <input id={id} name={f.name} type={f.type ?? "text"} required={f.required} placeholder={f.label} className={input} />
-            )}
-            <label htmlFor={id} className={label}>
-              {f.label}
-              {f.required && <span className="text-saint"> *</span>}
-            </label>
-          </div>
-        );
-      })}
-
-      <div className="flex flex-col items-start gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-sm text-sm text-bone/50">
-          We gebruiken je gegevens alleen om je terug te mailen.
-        </p>
-        <Magnetic>
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="group inline-flex items-center gap-3 rounded-full bg-bone px-8 py-4 text-sm font-medium text-ink transition-opacity disabled:opacity-60"
-          >
-            {status === "sending" ? "Versturen…" : submitLabel}
-            <span aria-hidden className="h-2 w-2 rounded-full bg-saint transition-transform duration-500 group-hover:scale-150" />
-          </button>
-        </Magnetic>
+      <div className="hp" aria-hidden>
+        <label htmlFor="website">Laat dit leeg</label>
+        <input id="website" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      {status === "error" && (
-        <p role="alert" className="text-sm text-red-400 md:col-span-2">
-          Er ging iets mis. Mail ons direct via {site.email}.
+
+      <div className="row2">
+        <div className="field">
+          <label htmlFor="naam">Je naam</label>
+          <input className="in" id="naam" name="naam" required autoComplete="name" placeholder="Naam" />
+        </div>
+        <div className="field">
+          <label htmlFor="email">E-mailadres</label>
+          <input className="in" id="email" name="email" type="email" required autoComplete="email" placeholder="jij@webshop.nl" />
+        </div>
+      </div>
+
+      <div className="row2">
+        <div className="field">
+          <label htmlFor="webshop">Webshop</label>
+          <input className="in" id="webshop" name="webshop" required placeholder="webshop.nl" />
+        </div>
+        <div className="field">
+          <label htmlFor="telefoon">
+            Telefoon <span>(optioneel)</span>
+          </label>
+          <input className="in" id="telefoon" name="telefoon" type="tel" autoComplete="tel" placeholder="+31 6 12345678" />
+        </div>
+      </div>
+
+      <div className="row2">
+        <div className="field">
+          <label htmlFor="platform">Platform</label>
+          <select className="in" id="platform" name="platform" required defaultValue="">
+            <option value="" disabled>
+              Kies er een
+            </option>
+            {platforms.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="omzet">Omzet per maand</label>
+          <select className="in" id="omzet" name="omzet" required defaultValue="">
+            <option value="" disabled>
+              Kies er een
+            </option>
+            {revenueOptions.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="bericht">
+          Wil je nog iets kwijt? <span>(optioneel)</span>
+        </label>
+        <textarea className="in" id="bericht" name="bericht" placeholder="Wat loopt goed, wat wil je beter?" />
+      </div>
+
+      <button type="submit" className="btn p" disabled={status === "sending"}>
+        {status === "sending" ? "Versturen…" : "Gratis analyse aanvragen"}
+      </button>
+      {status === "error" ? (
+        <p role="alert" className="fout">
+          Dat ging niet goed. Mail ons via <a href={`mailto:${site.email}`}>{site.email}</a>, dan pakken we het daar op.
         </p>
+      ) : (
+        <p className="note">We gebruiken je gegevens alleen om je terug te mailen.</p>
       )}
     </form>
   );

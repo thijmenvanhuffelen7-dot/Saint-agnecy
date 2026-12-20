@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
-import Cursor from "@/components/Cursor";
+import { Geist, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import Providers from "@/components/Providers";
+import Rise from "@/components/Rise";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Saint Agency | E-mailmarketing voor webshops",
-    template: "%s | Saint Agency",
+    default: "Saint Agency · E-mailmarketing voor webshops",
+    template: "%s · Saint Agency",
   },
   description: site.description,
   applicationName: site.name,
@@ -29,15 +30,15 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     siteName: site.name,
     url: "/",
-    title: "Saint Agency | E-mailmarketing voor webshops",
+    title: "Saint Agency · E-mailmarketing voor webshops",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  themeColor: "#F8F7F3",
+  colorScheme: "light",
 };
 
 const jsonLd = {
@@ -54,23 +55,17 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${archivo.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="nl" className={`${serif.variable} ${geist.variable} ${mono.variable}`}>
       <head>
-        {/* Markeert dat JS actief is, zodat animatie-beginstanden alleen dan gelden */}
+        {/* Markeert dat JS actief is, zodat de scroll-animatie alleen dan begint met onzichtbare blokken */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
-        <Providers>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <Cursor />
-          <div aria-hidden className="grain" />
-        </Providers>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Rise />
       </body>
     </html>
   );
