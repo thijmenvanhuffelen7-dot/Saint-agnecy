@@ -186,7 +186,7 @@ const nl = {
     { kicker: "03 — BIJSTUREN", title: "Elke maand beter.", body: "We meten wat werkt, verbeteren de rest en laten in gewone taal zien wat het opleverde." },
   ],
   fit: [
-    { title: "Je webshop verkoopt al", body: "Tussen de €10.000 en €100.000 omzet per maand, op Shopify." },
+    { title: "Je webshop verkoopt al", body: "Je draait op Shopify, krijgt bestellingen binnen en wilt daar meer uit halen." },
     { title: "Je wilt groeien zonder tien losse partijen", body: "Ads, shop, e-mail en content die op elkaar aansluiten, met één aanspreekpunt." },
     { title: "Je hebt geen tijd om het zelf te doen", body: "Wij bedenken, bouwen en houden het bij. Jij keurt alleen goed." },
   ],
@@ -402,7 +402,7 @@ const en: Content = {
     { kicker: "03 — IMPROVE", title: "Better every month.", body: "We measure what works, improve the rest and show you in plain language what it delivered." },
   ],
   fit: [
-    { title: "Your store is already selling", body: "Between €10,000 and €100,000 in monthly revenue, on Shopify." },
+    { title: "Your store is already selling", body: "You run on Shopify, orders are coming in and you want to get more out of it." },
     { title: "You want to grow without ten different vendors", body: "Ads, store, email and content that work together, with one point of contact." },
     { title: "You don't have time to do it yourself", body: "We plan it, build it and keep it running. You just approve." },
   ],
