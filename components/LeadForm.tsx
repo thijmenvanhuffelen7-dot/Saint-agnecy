@@ -1,25 +1,28 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { t } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 import { allServices, categories } from "@/lib/services";
-import { platforms, revenueOptions, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-const labels: Record<string, string> = {
-  naam: "Naam",
-  email: "E-mailadres",
-  webshop: "Webshop",
-  telefoon: "Telefoon",
-  platform: "Platform",
-  omzet: "Omzet per maand",
-  hulp: "Waar wil je hulp bij?",
-  bericht: "Bericht",
-};
-
-export default function LeadForm({ topic }: { topic?: string }) {
+export default function LeadForm({ lang, topic }: { lang: Lang; topic?: string }) {
+  const f = t(lang).form;
   const [status, setStatus] = useState<Status>("idle");
   const doneRef = useRef<HTMLDivElement>(null);
+
+  const labels: Record<string, string> = {
+    naam: f.name,
+    email: f.email,
+    webshop: f.shop,
+    telefoon: f.phone,
+    platform: f.platform,
+    omzet: f.revenue,
+    hulp: f.help,
+    bericht: f.message,
+  };
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,14 +33,14 @@ export default function LeadForm({ topic }: { topic?: string }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "analyse", ...data }),
+        body: JSON.stringify({ kind: "analyse", taal: lang, ...data }),
       });
       if (res.status === 501) {
         // Nog geen mailservice ingesteld: open het mailprogramma met alles ingevuld.
         const body = Object.entries(labels)
           .map(([k, l]) => `${l}: ${data[k] ?? ""}`)
           .join("\n");
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Aanvraag gratis analyse")}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(f.mailSubject)}&body=${encodeURIComponent(body)}`;
         setStatus("mailto");
       } else if (res.ok) {
         form.reset();
@@ -54,19 +57,17 @@ export default function LeadForm({ topic }: { topic?: string }) {
   if (status === "sent" || status === "mailto") {
     return (
       <div ref={doneRef} role="status" className="form klaar">
-        <p className="eyebrow">{status === "mailto" ? "Bijna klaar" : "Ontvangen"}</p>
+        <p className="eyebrow">{status === "mailto" ? f.almost : f.received}</p>
         <p className="big">
-          {status === "mailto" ? "Nog één klik." : (
+          {status === "mailto" ? (
+            f.oneClick
+          ) : (
             <>
-              Dank je, <span className="grad">we hebben het.</span>
+              {f.thanksA} <span className="grad">{f.thanksB}</span>
             </>
           )}
         </p>
-        <p>
-          {status === "mailto"
-            ? `Je mailprogramma opent met je gegevens erin. Verstuur die mail, of mail ons direct via ${site.email}.`
-            : "Je aanvraag is binnen. Je hoort binnen twee werkdagen van ons."}
-        </p>
+        <p>{status === "mailto" ? `${f.mailtoText} ${site.email}.` : f.thanksText}</p>
       </div>
     );
   }
@@ -75,29 +76,29 @@ export default function LeadForm({ topic }: { topic?: string }) {
     <form onSubmit={onSubmit} className="form">
       {/* Honeypot tegen spam */}
       <div className="hp" aria-hidden>
-        <label htmlFor="website">Laat dit leeg</label>
+        <label htmlFor="website">{f.honeypot}</label>
         <input id="website" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="row2">
         <div className="field">
-          <label htmlFor="naam">Je naam</label>
-          <input className="in" id="naam" name="naam" required autoComplete="name" placeholder="Naam" />
+          <label htmlFor="naam">{f.name}</label>
+          <input className="in" id="naam" name="naam" required autoComplete="name" placeholder={f.namePh} />
         </div>
         <div className="field">
-          <label htmlFor="email">E-mailadres</label>
-          <input className="in" id="email" name="email" type="email" required autoComplete="email" placeholder="jij@webshop.nl" />
+          <label htmlFor="email">{f.email}</label>
+          <input className="in" id="email" name="email" type="email" required autoComplete="email" placeholder={f.emailPh} />
         </div>
       </div>
 
       <div className="row2">
         <div className="field">
-          <label htmlFor="webshop">Webshop</label>
-          <input className="in" id="webshop" name="webshop" required placeholder="webshop.nl" />
+          <label htmlFor="webshop">{f.shop}</label>
+          <input className="in" id="webshop" name="webshop" required placeholder={f.shopPh} />
         </div>
         <div className="field">
           <label htmlFor="telefoon">
-            Telefoon <span>(optioneel)</span>
+            {f.phone} <span>{f.optional}</span>
           </label>
           <input className="in" id="telefoon" name="telefoon" type="tel" autoComplete="tel" placeholder="+31 6 12345678" />
         </div>
@@ -105,23 +106,23 @@ export default function LeadForm({ topic }: { topic?: string }) {
 
       <div className="row2">
         <div className="field">
-          <label htmlFor="platform">Platform</label>
+          <label htmlFor="platform">{f.platform}</label>
           <select className="in" id="platform" name="platform" required defaultValue="">
             <option value="" disabled>
-              Kies er een
+              {f.choose}
             </option>
-            {platforms.map((o) => (
+            {f.platforms.map((o) => (
               <option key={o}>{o}</option>
             ))}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="omzet">Omzet per maand</label>
+          <label htmlFor="omzet">{f.revenue}</label>
           <select className="in" id="omzet" name="omzet" required defaultValue="">
             <option value="" disabled>
-              Kies er een
+              {f.choose}
             </option>
-            {revenueOptions.map((o) => (
+            {f.revenues.map((o) => (
               <option key={o}>{o}</option>
             ))}
           </select>
@@ -129,18 +130,18 @@ export default function LeadForm({ topic }: { topic?: string }) {
       </div>
 
       <div className="field">
-        <label htmlFor="hulp">Waar wil je hulp bij?</label>
+        <label htmlFor="hulp">{f.help}</label>
         <select className="in" id="hulp" name="hulp" required defaultValue={topic ?? ""}>
           <option value="" disabled>
-            Kies een dienst
+            {f.chooseService}
           </option>
-          <option>Weet ik nog niet, kijk met me mee</option>
+          <option>{f.notSure}</option>
           {categories.map((c) => (
-            <optgroup key={c.key} label={c.title}>
+            <optgroup key={c.key} label={c[lang].title}>
               {allServices
                 .filter((x) => x.cat === c.key)
                 .map((x) => (
-                  <option key={x.slug}>{x.title}</option>
+                  <option key={x.slug}>{x[lang].title}</option>
                 ))}
             </optgroup>
           ))}
@@ -149,20 +150,21 @@ export default function LeadForm({ topic }: { topic?: string }) {
 
       <div className="field">
         <label htmlFor="bericht">
-          Wil je nog iets kwijt? <span>(optioneel)</span>
+          {f.message} <span>{f.optional}</span>
         </label>
-        <textarea className="in" id="bericht" name="bericht" placeholder="Wat loopt goed, wat wil je beter?" />
+        <textarea className="in" id="bericht" name="bericht" placeholder={f.messagePh} />
       </div>
 
       <button type="submit" className="btn o" disabled={status === "sending"}>
-        {status === "sending" ? "Versturen…" : "Gratis analyse aanvragen"}
+        {status === "sending" ? f.sending : f.submit}
       </button>
       {status === "error" ? (
         <p role="alert" className="fout">
-          Dat ging niet goed. Mail ons via <a href={`mailto:${site.email}`}>{site.email}</a>, dan pakken we het daar op.
+          {f.error} <a href={`mailto:${site.email}`}>{site.email}</a>
+          {f.errorAfter}
         </p>
       ) : (
-        <p className="note">We gebruiken je gegevens alleen om je terug te mailen.</p>
+        <p className="note">{f.note}</p>
       )}
     </form>
   );

@@ -1,31 +1,36 @@
+import { t } from "@/lib/content";
+import { home, servicePath, servicesPath, type Lang } from "@/lib/i18n";
 import { byCat, categories } from "@/lib/services";
-import { nav } from "@/lib/site";
 import Arrow from "./Arrow";
+import LangSwitch from "./LangSwitch";
 import Logo from "./Logo";
 
-export default function Header() {
+export default function Header({ lang }: { lang: Lang }) {
+  const c = t(lang);
+  const h = home(lang);
+  const anchor = (id: string) => (h === "/" ? `/#${id}` : `${h}#${id}`);
   return (
     <header className="nav">
       <div className="wrap">
-        <a href="/" aria-label="Saint Agency, naar home">
+        <a href={h} aria-label={c.header.homeLabel}>
           <Logo />
         </a>
-        <nav aria-label="Hoofdmenu" className="desk">
+        <nav aria-label={lang === "en" ? "Main menu" : "Hoofdmenu"} className="desk">
           <ul>
             <li className="has-mega">
-              <a href="/diensten" aria-haspopup="true">
-                Diensten <span className="chev" aria-hidden>▾</span>
+              <a href={servicesPath(lang)} aria-haspopup="true">
+                {c.header.services} <span className="chev" aria-hidden>▾</span>
               </a>
               <div className="mega">
                 <div className="mega-grid">
-                  {categories.map((c) => (
-                    <div key={c.key}>
-                      <p className="mega-h">{c.title}</p>
+                  {categories.map((cat) => (
+                    <div key={cat.key}>
+                      <p className="mega-h">{cat[lang].title}</p>
                       <ul>
-                        {byCat(c.key).map((s) => (
+                        {byCat(cat.key).map((s) => (
                           <li key={s.slug}>
-                            <a href={`/diensten/${s.slug}`}>
-                              {s.title} <Arrow />
+                            <a href={servicePath(lang, s.slug)}>
+                              {s[lang].title} <Arrow />
                             </a>
                           </li>
                         ))}
@@ -33,48 +38,51 @@ export default function Header() {
                     </div>
                   ))}
                 </div>
-                <a href="/#start" className="mega-foot">
+                <a href="#start" className="mega-foot">
                   <span>
-                    <b>Weet je niet waar de grootste kans ligt?</b>
-                    <small>Vraag een gratis analyse aan, dan kijken we mee.</small>
+                    <b>{c.header.megaTitle}</b>
+                    <small>{c.header.megaText}</small>
                   </span>
                   <Arrow />
                 </a>
               </div>
             </li>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={`/${item.href}`}>{item.label}</a>
+            {c.nav.map((item) => (
+              <li key={item.id}>
+                <a href={anchor(item.id)}>{item.label}</a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="nav-right">
-          <a href="/#start" className="btn o sm">
-            Gratis analyse
+          <LangSwitch lang={lang} />
+          <a href="#start" className="btn o sm">
+            {c.header.cta}
           </a>
           <details className="mob">
-            <summary aria-label="Menu">
+            <summary aria-label={c.header.menu}>
               <span />
               <span />
             </summary>
             <div className="mob-panel">
-              <p className="mega-h">Menu</p>
+              <p className="mega-h">{c.header.menu}</p>
               <ul className="mob-main">
-                <li><a href="/diensten">Alle diensten</a></li>
-                {nav.map((item) => (
-                  <li key={item.href}>
-                    <a href={`/${item.href}`}>{item.label}</a>
+                <li>
+                  <a href={servicesPath(lang)}>{c.header.allServices}</a>
+                </li>
+                {c.nav.map((item) => (
+                  <li key={item.id}>
+                    <a href={anchor(item.id)}>{item.label}</a>
                   </li>
                 ))}
               </ul>
-              {categories.map((c) => (
-                <div key={c.key}>
-                  <p className="mega-h">{c.title}</p>
+              {categories.map((cat) => (
+                <div key={cat.key}>
+                  <p className="mega-h">{cat[lang].title}</p>
                   <ul>
-                    {byCat(c.key).map((s) => (
+                    {byCat(cat.key).map((s) => (
                       <li key={s.slug}>
-                        <a href={`/diensten/${s.slug}`}>{s.title}</a>
+                        <a href={servicePath(lang, s.slug)}>{s[lang].title}</a>
                       </li>
                     ))}
                   </ul>

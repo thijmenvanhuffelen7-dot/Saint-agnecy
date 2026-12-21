@@ -165,7 +165,7 @@ h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.
 .mail .top { padding: 16px 18px 12px; border-bottom: 1px solid var(--line-2); font-size: 11px; color: var(--muted); }
 .mail .top b { display: block; font-size: 14px; color: var(--ink); font-weight: 600; margin-top: 2px; letter-spacing: -0.02em; }
 .mail .img { margin: 14px; height: 170px; border-radius: 16px; background: radial-gradient(circle at 75% 25%, #7c86ff, transparent 55%), linear-gradient(150deg, #3b4bff, #1a1f66 80%); position: relative; overflow: hidden; }
-.mail .img::after { content: "WELKOM BIJ DE CLUB."; position: absolute; left: 16px; bottom: 14px; right: 16px; color: #fff; font-family: var(--f-display); font-weight: 800; font-stretch: 72%; font-size: 30px; line-height: 0.9; }
+.mail .img span { position: absolute; left: 16px; bottom: 14px; right: 16px; color: #fff; font-family: var(--f-display); font-weight: 800; font-stretch: 72%; font-size: 30px; line-height: 0.9; }
 .mail .txt { padding: 0 18px; display: grid; gap: 8px; }
 .mail .txt span { height: 8px; border-radius: 4px; background: #e6e1d8; }
 .mail .txt span:nth-child(2) { width: 85%; }
@@ -417,7 +417,7 @@ footer { padding: 90px 0 0; overflow: hidden; }
   .stage .meta { display: none; }
   .phone { width: 250px; height: 400px; margin: -200px 0 0 -125px; border-radius: 28px; }
   .mail .img { height: 120px; }
-  .mail .img::after { font-size: 19px; }
+  .mail .img span { font-size: 19px; }
   .gcard { font-size: 14px; padding: 12px 14px 12px 12px; max-width: 220px; }
   .gcard .ic { width: 32px; height: 32px; }
   .gcard.c1 { left: 0; top: 40px; }
@@ -448,3 +448,11 @@ footer { padding: 90px 0 0; overflow: hidden; }
   .legal span + span { margin-left: 0; }
   .legal { flex-direction: column; }
 }
+
+/* ---------- Taalwissel NL / EN ---------- */
+.lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(10,10,10,.14); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.lang a { padding: 5px 9px; border-radius: 999px; color: var(--ink); opacity: .55; text-decoration: none; transition: opacity .2s, background .2s; }
+.lang a:hover { opacity: 1; }
+.lang a[aria-current="true"] { background: var(--ink); color: var(--bg); opacity: 1; }
+@media (max-width: 640px) { .lang { font-size: 11px; } .lang a { padding: 4px 7px; } }
+@media (max-width: 520px) { .nav-right > .btn { display: none; } }

@@ -1,7 +1,8 @@
+import { servicePath, type Lang } from "@/lib/i18n";
 import { byCat, categories } from "@/lib/services";
 import Arrow from "./Arrow";
 
-export default function Categories() {
+export default function Categories({ lang }: { lang: Lang }) {
   return (
     <div className="cats">
       {categories.map((c, i) => (
@@ -11,13 +12,13 @@ export default function Categories() {
               <path d={c.icon} />
             </svg>
           </span>
-          <h3>{c.title}</h3>
-          <p>{c.line}</p>
+          <h3>{c[lang].title}</h3>
+          <p>{c[lang].line}</p>
           <ul>
             {byCat(c.key).map((s) => (
               <li key={s.slug}>
-                <a href={`/diensten/${s.slug}`}>
-                  {s.title} <Arrow />
+                <a href={servicePath(lang, s.slug)}>
+                  {s[lang].title} <Arrow />
                 </a>
               </li>
             ))}

@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { journey } from "@/lib/site";
+import { t } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 
-export default function Journey() {
+export default function Journey({ lang }: { lang: Lang }) {
+  const c = t(lang);
+  const journey = c.journey;
   const [i, setI] = useState(0);
   const j = journey[i];
   return (
     <>
-      <div className="tabs" role="tablist" aria-label="Klantreis">
+      <div className="tabs" role="tablist" aria-label={c.journeyLabel}>
         {journey.map((t, k) => (
           <button key={t.label} role="tab" aria-selected={k === i} aria-controls="reis-paneel" onClick={() => setI(k)}>
             {t.label}
@@ -39,7 +42,7 @@ export default function Journey() {
             <br />
             <em>{j.dark[1]}</em>
           </h4>
-          <small>SAINT AGENCY / E-MAIL FLOWS</small>
+          <small>{c.journeyTag}</small>
         </div>
       </div>
     </>

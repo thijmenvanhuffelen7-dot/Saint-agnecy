@@ -1,38 +1,18 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import StartSection from "@/components/StartSection";
-import { allServices, categories, getService } from "@/lib/services";
-import { steps } from "@/lib/site";
+import { t } from "@/lib/content";
+import { home, servicePath, servicesPath, type Lang } from "@/lib/i18n";
+import { allServices, catText, type Service } from "@/lib/services";
 
-type Props = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return allServices.map((s) => ({ slug: s.slug }));
-}
-
-export const dynamicParams = false;
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = getService((await params).slug);
-  if (!s) return {};
-  return {
-    title: s.title,
-    description: s.short,
-    alternates: { canonical: `/diensten/${s.slug}` },
-    openGraph: { title: `${s.title} · Saint Agency`, description: s.short, url: `/diensten/${s.slug}` },
-  };
-}
-
-export default async function Dienst({ params }: Props) {
-  const s = getService((await params).slug);
-  if (!s) notFound();
-  const cat = categories.find((c) => c.key === s.cat)!;
-  const related = allServices.filter((x) => x.cat === s.cat && x.slug !== s.slug).slice(0, 3);
-  const more = related.length < 3 ? allServices.filter((x) => x.cat !== s.cat).slice(0, 3 - related.length) : [];
+export default function ServiceView({ lang, service: s }: { lang: Lang; service: Service }) {
+  const all = t(lang);
+  const c = all.servicePage;
+  const x = s[lang];
+  const related = allServices.filter((r) => r.cat === s.cat && r.slug !== s.slug).slice(0, 3);
+  const more = related.length < 3 ? allServices.filter((r) => r.cat !== s.cat).slice(0, 3 - related.length) : [];
 
   // Laatste woord(en) van de titel blauw, zoals de andere koppen
-  const words = s.title.split(" ");
+  const words = x.title.split(" ");
   const tail = words.length > 2 ? words.splice(-2).join(" ") : words.splice(-1).join(" ");
 
   return (
@@ -44,20 +24,21 @@ export default async function Dienst({ params }: Props) {
         </div>
         <div className="wrap">
           <p className="crumbs">
-            <a href="/">Home</a> / <a href="/diensten">Diensten</a> / <span>{s.title}</span>
+            <a href={home(lang)}>Home</a> / <a href={servicesPath(lang)}>{all.servicesPage.crumbs}</a> /{" "}
+            <span>{x.title}</span>
           </p>
-          <p className="eyebrow star">{cat.title}</p>
+          <p className="eyebrow star">{catText(s.cat, lang).title}</p>
           <h1>
             {words.join(" ")} <span className="grad">{tail}</span>
           </h1>
-          <p className="lead">{s.intro}</p>
+          <p className="lead">{x.intro}</p>
           <div className="hero-cta">
             <a href="#start" className="btn o lg">
-              Bespreek je kansen
+              {c.cta}
               <Arrow />
             </a>
             <a href="#wat-je-krijgt" className="link">
-              Wat je krijgt <Arrow dir="s" />
+              {c.secondary} <Arrow dir="s" />
             </a>
           </div>
         </div>
@@ -67,16 +48,16 @@ export default async function Dienst({ params }: Props) {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow">Wat je krijgt</p>
+              <p className="eyebrow">{c.getEyebrow}</p>
               <h2 className="rise">
-                Geen losse acties. <span className="grad">Een plan dat klopt.</span>
+                {c.getH2a} <span className="grad">{c.getH2b}</span>
               </h2>
             </div>
-            <p className="lead rise">{s.short}</p>
+            <p className="lead rise">{x.short}</p>
           </div>
           <div className="svc-grid rise">
             <ul className="svc-points">
-              {s.points.map((p, i) => (
+              {x.points.map((p, i) => (
                 <li key={p}>
                   <b>0{i + 1}</b>
                   {p}
@@ -84,15 +65,15 @@ export default async function Dienst({ params }: Props) {
               ))}
             </ul>
             <div className="svc-fit">
-              <small>Voor wie?</small>
-              <p>{s.fit}</p>
+              <small>{c.forWho}</small>
+              <p>{x.fit}</p>
               <a href="#start" className="link" style={{ color: "var(--bg)" }}>
-                Past dit bij jou? Vraag een gratis analyse aan <Arrow />
+                {c.fitLink} <Arrow />
               </a>
             </div>
           </div>
           <ol className="steps3">
-            {steps.map((st, i) => (
+            {all.steps.map((st, i) => (
               <li key={st.kicker} className="rise" style={{ transitionDelay: `${i * 0.08}s` }}>
                 <small>{st.kicker}</small>
                 <h3>{st.title}</h3>
@@ -105,21 +86,21 @@ export default async function Dienst({ params }: Props) {
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <p className="eyebrow">Werkt goed samen met</p>
+          <p className="eyebrow">{c.related}</p>
           <div className="related">
             {[...related, ...more].map((r) => (
-              <a key={r.slug} href={`/diensten/${r.slug}`}>
+              <a key={r.slug} href={servicePath(lang, r.slug)}>
                 <span>
-                  {r.title} <Arrow />
+                  {r[lang].title} <Arrow />
                 </span>
-                <p>{r.short}</p>
+                <p>{r[lang].short}</p>
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      <StartSection topic={s.title} />
+      <StartSection lang={lang} topic={x.title} />
     </>
   );
 }
