@@ -56,7 +56,7 @@ export const steps = [
 ];
 
 export const fit = [
-  { title: "Je webshop verkoopt al", body: "Tussen de €10.000 en €100.000 omzet per maand, op Shopify of WooCommerce." },
+  { title: "Je webshop verkoopt al", body: "Tussen de €10.000 en €100.000 omzet per maand, op Shopify." },
   { title: "Je wilt groeien zonder tien losse partijen", body: "Ads, shop, e-mail en content die op elkaar aansluiten, met één aanspreekpunt." },
   { title: "Je hebt geen tijd om het zelf te doen", body: "Wij bedenken, bouwen en houden het bij. Jij keurt alleen goed." },
 ];
@@ -76,7 +76,7 @@ export const faqs = [
   },
   {
     q: "Welke tools gebruiken jullie?",
-    a: "Shopify of WooCommerce voor je shop, Klaviyo voor e-mail, Meta, Google, TikTok, Snapchat en Pinterest voor advertising, en waar het helpt AI-tools en automatiseringen. Heb je al accounts, dan werken we daarin verder.",
+    a: "Shopify voor je shop, Klaviyo voor e-mail, Meta, Google, TikTok, Snapchat en Pinterest voor advertising, en waar het helpt AI-tools en automatiseringen. Heb je al accounts, dan werken we daarin verder.",
   },
   {
     q: "Moet ik zelf iets doen?",
@@ -84,5 +84,5 @@ export const faqs = [
   },
 ];
 
-export const platforms = ["Shopify", "WooCommerce", "Anders"];
+export const platforms = ["Shopify", "Ander platform (overstappen naar Shopify)", "Nog geen webshop"];
 export const revenueOptions = ["Minder dan €10.000", "€10.000 tot €50.000", "€50.000 tot €100.000", "Meer dan €100.000"];
