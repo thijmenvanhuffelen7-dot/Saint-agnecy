@@ -14,36 +14,78 @@ export const site = {
 
 export const nav = [
   { href: "#wat-we-doen", label: "Wat we doen" },
-  { href: "#werkwijze", label: "Werkwijze" },
+  { href: "#klantreis", label: "Klantreis" },
+  { href: "#over", label: "Over ons" },
   { href: "#vragen", label: "Vragen" },
 ];
 
-// De tegels in het groene blok.
+// De drie kaarten onder "Wat we doen".
 export const services = [
-  "Welkomstreeks",
-  "Verlaten winkelwagen",
-  "Herhaalaankopen",
-  "Win-back",
-  "Campagnes en nieuwsbrieven",
-  "Maandelijkse rapportage",
+  {
+    key: "welkom",
+    title: "Welkomstreeks",
+    body: "Nieuwe inschrijvers krijgen meteen de juiste mails, zodat ze sneller hun eerste bestelling doen.",
+    tags: ["Klaviyo", "Pop-up", "Eerste aankoop"],
+    points: ["Eerste mail direct na inschrijving", "Je shop en bestsellers in beeld", "Herinnering als iemand nog niet koopt"],
+  },
+  {
+    key: "winkelwagen",
+    title: "Verlaten winkelwagen",
+    body: "Wie iets laat liggen, krijgt een herinnering. Vaak is dat precies het duwtje dat nog ontbrak.",
+    tags: ["Checkout", "Bekeken producten", "Timing"],
+    points: ["Herinnering na een verlaten winkelwagen", "Ook bij bekeken producten", "Directe link terug naar de kassa"],
+  },
+  {
+    key: "herhaal",
+    title: "Herhaalaankopen",
+    body: "Klanten die al kochten, zijn je goedkoopste omzet. Wij zorgen dat ze terugkomen.",
+    tags: ["Post-purchase", "Win-back", "Segmenten"],
+    points: ["Mail na de eerste bestelling", "Herinnering als het tijd is om opnieuw te kopen", "Win-back voor klanten die stil zijn gevallen"],
+  },
 ];
 
-// De vier stappen onder "Werkwijze". `live` maakt de laatste stap groen.
+// De tabs in "Klantreis".
+export const journey = [
+  {
+    label: "01 Inschrijven",
+    kicker: "INSCHRIJVEN / 01",
+    title: "De eerste indruk telt dubbel.",
+    body: "Iemand laat z’n e-mailadres achter. Dat is het moment waarop interesse het grootst is. De welkomstreeks stelt je shop voor, bouwt vertrouwen op en brengt de eerste bestelling dichterbij.",
+    points: ["Direct een mail na inschrijving", "Je verhaal en je bestsellers", "Een zetje als het stil blijft"],
+    flow: ["Inschrijving", "Welkom", "Eerste order"],
+    dark: ["Van bezoeker.", "Naar eerste klant."],
+  },
+  {
+    label: "02 Twijfelen",
+    kicker: "TWIJFELEN / 02",
+    title: "Bijna gekocht is nog niet gekocht.",
+    body: "Een volle winkelwagen, en dan toch weg. Met een paar goed getimede mails haal je die mensen terug, met het product dat ze al wilden hebben.",
+    points: ["Herinnering met het juiste product", "Slimme timing, geen spam", "Directe weg naar de checkout"],
+    flow: ["Winkelwagen", "Herinnering", "Checkout"],
+    dark: ["Van twijfel.", "Naar bestelling."],
+  },
+  {
+    label: "03 Terugkomen",
+    kicker: "TERUGKOMEN / 03",
+    title: "De eerste bestelling is pas het begin.",
+    body: "Na de aankoop begint de relatie. Met de juiste mails op het juiste moment komt een klant terug voor een tweede, derde en vierde bestelling.",
+    points: ["Bedankt en verwachting na de aankoop", "Herinnering als het tijd is om opnieuw te kopen", "Win-back als iemand stil valt"],
+    flow: ["Aankoop", "Relatie", "Terugkeer"],
+    dark: ["Van eerste order.", "Naar vaste klant."],
+  },
+];
+
 export const steps = [
-  { title: "Gratis analyse", body: "We kijken naar je shop en je mails, en laten zien waar omzet blijft liggen." },
-  { title: "Wij schrijven alles", body: "Teksten, opmaak en timing. Je hoeft zelf niets aan te leveren." },
-  { title: "Jij keurt goed", body: "Er gaat niets live zonder jouw akkoord." },
-  { title: "Live en bijsturen", body: "De mails lopen vanzelf. Elke maand maken we ze beter.", live: true },
+  { kicker: "01 — ANALYSE", title: "Eerst kijken.", body: "We duiken in je shop, je mails en je cijfers. Waar blijft omzet liggen?" },
+  { kicker: "02 — BOUWEN", title: "Dan bouwen.", body: "Wij schrijven en bouwen de mails in Klaviyo. Jij keurt goed voordat er iets live gaat." },
+  { kicker: "03 — BIJSTUREN", title: "Elke maand beter.", body: "We meten wat werkt, verbeteren de rest en laten in gewone taal zien wat het opleverde." },
 ];
 
-export const audience = {
-  fit: [
-    ["Je verkoopt al", "Tussen de €10.000 en €100.000 omzet per maand."],
-    ["Shopify of WooCommerce", "We koppelen Klaviyo aan je shop, zodat de mails de juiste producten tonen."],
-    ["Je wilt meer uit bestaande klanten", "Niet alleen nieuwe bezoekers kopen, maar ook de mensen die je al kent laten terugkomen."],
-  ],
-  noFit: [["Je zoekt alleen een losse nieuwsbrief", "Wij bouwen een systeem dat elke dag verkoopt, niet één mailing."]],
-};
+export const fit = [
+  { title: "Je webshop verkoopt al", body: "Tussen de €10.000 en €100.000 omzet per maand, op Shopify of WooCommerce." },
+  { title: "Je wilt meer uit bestaande klanten", body: "Niet alleen nieuwe bezoekers kopen, maar ook de mensen die je al kent laten terugkomen." },
+  { title: "Je hebt geen tijd om het zelf te doen", body: "Wij schrijven, bouwen en houden het bij. Jij keurt alleen goed." },
+];
 
 export const faqs = [
   {

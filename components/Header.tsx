@@ -1,4 +1,5 @@
 import { nav } from "@/lib/site";
+import Arrow from "./Arrow";
 import Logo from "./Logo";
 
 export default function Header() {
@@ -17,8 +18,9 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <a href="/#start" className="btn p sm">
+        <a href="/#start" className="btn o sm">
           Gratis analyse
+          <Arrow dir="e" />
         </a>
       </div>
     </header>

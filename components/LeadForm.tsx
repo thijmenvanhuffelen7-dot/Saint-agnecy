@@ -54,13 +54,9 @@ export default function LeadForm() {
       <div ref={doneRef} role="status" className="form klaar">
         <p className="eyebrow">{status === "mailto" ? "Bijna klaar" : "Ontvangen"}</p>
         <p className="big">
-          {status === "mailto" ? (
+          {status === "mailto" ? "Nog één klik." : (
             <>
-              Nog één <em>klik.</em>
-            </>
-          ) : (
-            <>
-              Dank je, we hebben <em>het.</em>
+              Dank je, <span className="grad">we hebben het.</span>
             </>
           )}
         </p>
@@ -137,7 +133,7 @@ export default function LeadForm() {
         <textarea className="in" id="bericht" name="bericht" placeholder="Wat loopt goed, wat wil je beter?" />
       </div>
 
-      <button type="submit" className="btn p" disabled={status === "sending"}>
+      <button type="submit" className="btn o" disabled={status === "sending"}>
         {status === "sending" ? "Versturen…" : "Gratis analyse aanvragen"}
       </button>
       {status === "error" ? (

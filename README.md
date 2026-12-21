@@ -1,6 +1,6 @@
 # Saint Agency — website
 
-Website van Saint Agency, e-mailmarketingbureau voor webshops. Gebouwd met Next.js. Eén pagina, lichte stijl; teksten staan in `lib/site.ts` en `app/page.tsx`.
+Website van Saint Agency, e-mailmarketingbureau voor webshops. Gebouwd met Next.js. Eén pagina (DM Sans, beige met blauw en oranje); teksten staan in `lib/site.ts` en `app/page.tsx`.
 
 ## Lokaal starten
 
