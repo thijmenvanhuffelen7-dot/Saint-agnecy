@@ -56,7 +56,8 @@ export default function Footer() {
       </div>
       <div className="wrap">
         <p className="huge" aria-hidden>
-          SAINT.
+          Saint Agency
+          <i />
         </p>
       </div>
     </footer>

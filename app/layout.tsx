@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import Floater from "@/components/Floater";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -7,7 +7,8 @@ import Rise from "@/components/Rise";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const dm = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-dm", display: "swap" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F3EFE8",
+  themeColor: "#F2F0EB",
   colorScheme: "light",
 };
 
@@ -48,7 +49,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={dm.variable}>
+    <html lang="nl" className={`${archivo.variable} ${inter.variable}`}>
       <head>
         {/* Markeert dat JS actief is, zodat de scroll-animatie alleen dan begint met onzichtbare blokken */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
