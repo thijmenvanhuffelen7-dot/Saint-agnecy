@@ -189,9 +189,11 @@ h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.
 /* ecosysteem */
 .eco { padding: 40px 0 90px; text-align: center; }
 .eco p { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
-.eco ul { display: flex; justify-content: center; gap: 70px; margin-top: 26px; flex-wrap: wrap; font-size: 30px; font-weight: 600; letter-spacing: -0.04em; color: #3a3936; }
-.eco li:nth-child(1) { font-style: italic; }
-.eco li:nth-child(2) { font-family: Georgia, serif; font-weight: 400; }
+.brands { display: flex; justify-content: center; align-items: center; gap: 22px 54px; margin-top: 28px; flex-wrap: wrap; color: #2a2a28; }
+.brands li { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.035em; opacity: 0.82; transition: opacity 0.25s, color 0.25s; }
+.brands li:hover { opacity: 1; color: var(--ink); }
+.brands svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
+.brands li:nth-child(2) span { font-family: Georgia, serif; font-weight: 400; font-size: 27px; letter-spacing: -0.02em; }
 
 /* diensten */
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -422,7 +424,10 @@ footer { padding: 90px 0 0; overflow: hidden; }
   .gcard.c2 { right: 0; top: 220px; }
   .gcard.c3 { left: 0; bottom: 10px; }
   .scroll-hint { display: none; }
-  .eco ul { gap: 20px 36px; font-size: 24px; }
+  .brands { gap: 18px 28px; }
+  .brands li { font-size: 19px; }
+  .brands svg { width: 22px; height: 22px; }
+  .brands li:nth-child(2) span { font-size: 21px; }
   .sec-head { margin-bottom: 40px; }
   .jcard, .jdark { padding: 28px; }
   .jdark h4 { font-size: 30px; }

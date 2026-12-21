@@ -1,6 +1,7 @@
 import Arrow from "@/components/Arrow";
 import Faq from "@/components/Faq";
 import Journey from "@/components/Journey";
+import Brands from "@/components/Brands";
 import Categories from "@/components/Categories";
 import StartSection from "@/components/StartSection";
 import { faqs, fit, site, steps } from "@/lib/site";
@@ -124,13 +125,7 @@ export default function Home() {
       <div className="eco">
         <div className="wrap">
           <p>Gebouwd rond jouw e-commerce ecosysteem</p>
-          <ul>
-            <li>shopify</li>
-            <li>klaviyo</li>
-            <li>Meta</li>
-            <li>Google</li>
-            <li>TikTok</li>
-          </ul>
+          <Brands />
         </div>
       </div>
 
