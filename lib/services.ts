@@ -240,14 +240,14 @@ export const allServices: Service[] = [
       short: "Welkomstmails, verlaten winkelwagens en herhaalaankopen die automatisch verkopen.",
       intro: "De eerste aankoop is pas het begin. Wij bouwen en beheren de e-mails in Klaviyo die elke dag verkopen: een welkomstreeks, herinneringen bij een verlaten winkelwagen, mails na de aankoop en campagnes met een echte reden om te openen.",
       points: ["Welkomstreeks voor nieuwe inschrijvers", "Verlaten winkelwagen en bekeken producten", "Herhaalaankopen en win-back", "Campagnes en nieuwsbrieven in jouw toon"],
-      fit: "Voor webshops met €10.000 tot €100.000 omzet per maand.",
+      fit: "Voor webshops die al verkopen en meer uit hun bestaande klanten willen halen.",
     },
     en: {
       title: "Email marketing & automation",
       short: "Welcome emails, abandoned carts and repeat purchases that sell on autopilot.",
       intro: "The first purchase is just the beginning. We build and manage the emails in Klaviyo that sell every day: a welcome series, abandoned cart reminders, post-purchase emails and campaigns with a real reason to open.",
       points: ["Welcome series for new subscribers", "Abandoned cart and browse abandonment", "Repeat purchases and win-back", "Campaigns and newsletters in your tone of voice"],
-      fit: "For stores doing €10,000 to €100,000 in monthly revenue.",
+      fit: "For stores that already sell and want to get more out of their existing customers.",
     },
   },
   {
