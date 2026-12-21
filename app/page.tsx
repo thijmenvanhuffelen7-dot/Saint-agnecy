@@ -1,8 +1,9 @@
 import Arrow from "@/components/Arrow";
 import Faq from "@/components/Faq";
 import Journey from "@/components/Journey";
-import LeadForm from "@/components/LeadForm";
-import { faqs, fit, services, site, steps } from "@/lib/site";
+import Categories from "@/components/Categories";
+import StartSection from "@/components/StartSection";
+import { faqs, fit, site, steps } from "@/lib/site";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -31,26 +32,25 @@ export default function Home() {
         <div className="gridlines" aria-hidden />
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow star">Saint Agency / E-mailmarketing</p>
+            <p className="eyebrow star">Saint Agency / E-commerce groei</p>
             <h1>
-              Je klanten kopen graag nog een keer. <span className="grad">Help ze een handje.</span>
+              Meer klanten. <span className="grad">Die vaker terugkomen.</span>
             </h1>
             <p className="lead">
-              Wij bouwen en beheren de e-mails die automatisch verkopen. Welkomstmails, verlaten
-              winkelwagens en herhaalaankopen. Meer omzet uit klanten die je al hebt, zonder dat jij er elke
-              week mee bezig bent.
+              Wij verbinden advertising, je webshop, e-mail en slimme automatisering. Meer van de juiste
+              klanten aan de voorkant, meer herhaalaankopen aan de achterkant. En minder handwerk voor jou.
             </p>
             <div className="hero-cta">
               <a href="#start" className="btn o lg">
                 Gratis analyse aanvragen
                 <Arrow />
               </a>
-              <a href="#wat-we-doen" className="link">
+              <a href="#diensten" className="link">
                 Bekijk de aanpak <Arrow dir="s" />
               </a>
             </div>
             <p className="chip">
-              <i aria-hidden /> Klaviyo × Shopify × WooCommerce
+              <i aria-hidden /> Strategie × creatie × performance
             </p>
           </div>
 
@@ -123,54 +123,37 @@ export default function Home() {
       {/* ---------- Ecosysteem ---------- */}
       <div className="eco">
         <div className="wrap">
-          <p>Gebouwd rond jouw webshop</p>
+          <p>Gebouwd rond jouw e-commerce ecosysteem</p>
           <ul>
             <li>shopify</li>
             <li>klaviyo</li>
-            <li>WooCommerce</li>
+            <li>Meta</li>
+            <li>Google</li>
+            <li>TikTok</li>
           </ul>
         </div>
       </div>
 
-      {/* ---------- Wat we doen ---------- */}
-      <section id="wat-we-doen">
+      {/* ---------- Diensten ---------- */}
+      <section id="diensten">
         <div className="wrap">
           <div className="sec-head">
             <div>
               <p className="eyebrow">Wat we doen</p>
               <h2 className="rise">
-                Drie flows. <span className="grad">Eén omzetmotor.</span>
+                Vier vakgebieden. <span className="grad">Eén groeimotor.</span>
               </h2>
             </div>
             <p className="lead rise">
-              Van inschrijver naar klant. Van klant naar vaste klant. Wij schrijven, bouwen en koppelen de mails
-              in Klaviyo, en daarna lopen ze vanzelf.
+              Van bezoekers naar klanten. Van klanten naar fans. Kies waar je hulp bij zoekt, of laat ons kijken
+              waar de grootste kans ligt.
             </p>
           </div>
-          <div className="cards3">
-            {services.map((s, i) => (
-              <article key={s.key} className="card rise" style={{ transitionDelay: `${i * 0.08}s` }}>
-                <p className="num">
-                  <span>0{i + 1}</span>
-                  <b>✳</b>
-                </p>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                <div className="tags">
-                  {s.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-                <ul className="arrows">
-                  {s.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                <a href="#start" className="link">
-                  Bespreek je kansen <Arrow />
-                </a>
-              </article>
-            ))}
+          <Categories />
+          <div className="rise" style={{ marginTop: 40 }}>
+            <a href="/diensten" className="link">
+              Bekijk alle diensten <Arrow />
+            </a>
           </div>
         </div>
       </section>
@@ -180,7 +163,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow">Eén klant. Eén verbonden reis.</p>
+              <p className="eyebrow">Retentie in de praktijk</p>
               <h2 className="rise">
                 De klik is niet <span className="grad">het eindpunt.</span>
               </h2>
@@ -210,20 +193,20 @@ export default function Home() {
             <div>
               <p className="eyebrow">Over Saint Agency</p>
               <h2 className="rise">
-                Jouw shop. <span className="grad">Onze mails.</span>
+                Jouw ambitie. <span className="grad">Ons werk.</span>
               </h2>
               <p className="lead rise" style={{ marginTop: 26 }}>
-                Een webshop verdient meer dan een nieuwsbrief als er eens tijd voor is. Het verdient mails die elke
-                dag hun werk doen, ook als jij met iets anders bezig bent.
+                Een sterk merk verdient meer dan losse campagnes. Het verdient een team dat het geheel ziet, en de
+                details goed krijgt.
               </p>
               <p className="lead rise">
-                Saint Agency doet één ding: e-mailmarketing voor webshops. Geen tien diensten tegelijk, maar
-                één vak dat we goed doen. Met korte lijnen en een helder plan.
+                Bij Saint Agency komen advertising, je webshop, e-mail, content en automatisering samen. We
+                denken mee, bouwen mee en blijven verbeteren. Met korte lijnen en een helder plan.
               </p>
             </div>
             <ul className="pills rise">
               <li>
-                <b>01</b> Gespecialiseerd in e-mail voor webshops.
+                <b>01</b> Van strategie tot uitvoering, onder één dak.
               </li>
               <li>
                 <b>02</b> Jij keurt alles goed voordat het live gaat.
@@ -262,8 +245,8 @@ export default function Home() {
                 Mooie shop? <span className="grad">Daar beginnen we graag.</span>
               </h2>
               <p className="lead">
-                Je hoeft nog niet te weten welke mails je nodig hebt. Als je meer wilt halen uit de klanten die je al
-                hebt, is een gratis analyse een goede eerste stap.
+                Je hoeft nog niet te weten wat je precies nodig hebt. Als je wilt groeien, is een gratis analyse een
+                goede eerste stap. Wij laten zien waar de grootste kans ligt.
               </p>
               <a href="#start" className="btn o">
                 Laten we kennismaken
@@ -307,27 +290,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Start ---------- */}
-      <section id="start" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="cta-box">
-            <div>
-              <p className="eyebrow star">Klaar voor de volgende stap?</p>
-              <h2>
-                Laten we het <em>laten gebeuren.</em>
-              </h2>
-              <p className="lead">
-                Vertel kort over je shop. We kijken waar e-mail nu omzet laat liggen en je hoort binnen twee
-                werkdagen van ons.
-              </p>
-              <p className="mailto">
-                Of mail direct naar <a href={`mailto:${site.email}`}>{site.email}</a>
-              </p>
-            </div>
-            <LeadForm />
-          </div>
-        </div>
-      </section>
+      <StartSection />
     </>
   );
 }

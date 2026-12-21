@@ -3,6 +3,7 @@ import { Archivo, Inter } from "next/font/google";
 import Floater from "@/components/Floater";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import MenuCloser from "@/components/MenuCloser";
 import Rise from "@/components/Rise";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Floater />
         <Rise />
+        <MenuCloser />
       </body>
     </html>
   );

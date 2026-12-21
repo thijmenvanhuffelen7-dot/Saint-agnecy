@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { allServices, categories } from "@/lib/services";
 import { platforms, revenueOptions, site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
@@ -12,10 +13,11 @@ const labels: Record<string, string> = {
   telefoon: "Telefoon",
   platform: "Platform",
   omzet: "Omzet per maand",
+  hulp: "Waar wil je hulp bij?",
   bericht: "Bericht",
 };
 
-export default function LeadForm() {
+export default function LeadForm({ topic }: { topic?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -124,6 +126,25 @@ export default function LeadForm() {
             ))}
           </select>
         </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="hulp">Waar wil je hulp bij?</label>
+        <select className="in" id="hulp" name="hulp" required defaultValue={topic ?? ""}>
+          <option value="" disabled>
+            Kies een dienst
+          </option>
+          <option>Weet ik nog niet, kijk met me mee</option>
+          {categories.map((c) => (
+            <optgroup key={c.key} label={c.title}>
+              {allServices
+                .filter((x) => x.cat === c.key)
+                .map((x) => (
+                  <option key={x.slug}>{x.title}</option>
+                ))}
+            </optgroup>
+          ))}
+        </select>
       </div>
 
       <div className="field">

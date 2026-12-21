@@ -44,7 +44,8 @@ Zonder instellingen openen de formulieren het mailprogramma van de bezoeker met 
 
 ## Inhoud aanpassen
 
-- Lijsten (diensten, stappen, voor wie, FAQ, formulieropties) staan in `lib/site.ts`.
+- Alle diensten (titel, teksten, punten, categorie) staan in `lib/services.ts`. Elke dienst krijgt vanzelf een pagina op `/diensten/<slug>`, en verschijnt in het menu, de footer en het formulier.
+- Overige lijsten (stappen, voor wie, FAQ, formulieropties) staan in `lib/site.ts`.
 - Koppen en lopende tekst per sectie staan in `app/page.tsx`.
 - Kleuren en lettertypes staan bovenaan `app/globals.css` (`--green`, `--bg`, enzovoort).
 - De Open Graph-afbeelding (preview bij delen) is `app/opengraph-image.png` (1200×630).
@@ -52,12 +53,12 @@ Zonder instellingen openen de formulieren het mailprogramma van de bezoeker met 
 ## Structuur
 
 ```
-app/                 homepage (één pagina), 404, SEO, sitemap, API-route voor het formulier
+app/                 homepage, /diensten en /diensten/<slug>, 404, SEO, sitemap, API-route voor het formulier
 components/          header, footer, logo, FAQ, formulier, scroll-animatie
 lib/site.ts          content
 ```
 
-`/diensten` en `/contact` sturen door naar de juiste sectie op de homepage.
+`/contact` stuurt door naar het formulier op de homepage.
 
 ## Animaties
 

@@ -9,39 +9,13 @@ export const site = {
   kvk: "97815845",
   btw: "NL005289760B27",
   description:
-    "Saint Agency is een e-mailmarketingbureau voor webshops. Wij bouwen en beheren de e-mails die automatisch verkopen: welkomstmails, verlaten winkelwagens en herhaalaankopen.",
+    "Saint Agency helpt webshops groeien: advertising op Meta, Google en TikTok, webshops en conversie, e-mailmarketing, content en AI-automatisering. Van eerste klik tot vaste klant.",
 };
 
 export const nav = [
-  { href: "#wat-we-doen", label: "Wat we doen" },
   { href: "#klantreis", label: "Klantreis" },
   { href: "#over", label: "Over ons" },
   { href: "#vragen", label: "Vragen" },
-];
-
-// De drie kaarten onder "Wat we doen".
-export const services = [
-  {
-    key: "welkom",
-    title: "Welkomstreeks",
-    body: "Nieuwe inschrijvers krijgen meteen de juiste mails, zodat ze sneller hun eerste bestelling doen.",
-    tags: ["Klaviyo", "Pop-up", "Eerste aankoop"],
-    points: ["Eerste mail direct na inschrijving", "Je shop en bestsellers in beeld", "Herinnering als iemand nog niet koopt"],
-  },
-  {
-    key: "winkelwagen",
-    title: "Verlaten winkelwagen",
-    body: "Wie iets laat liggen, krijgt een herinnering. Vaak is dat precies het duwtje dat nog ontbrak.",
-    tags: ["Checkout", "Bekeken producten", "Timing"],
-    points: ["Herinnering na een verlaten winkelwagen", "Ook bij bekeken producten", "Directe link terug naar de kassa"],
-  },
-  {
-    key: "herhaal",
-    title: "Herhaalaankopen",
-    body: "Klanten die al kochten, zijn je goedkoopste omzet. Wij zorgen dat ze terugkomen.",
-    tags: ["Post-purchase", "Win-back", "Segmenten"],
-    points: ["Mail na de eerste bestelling", "Herinnering als het tijd is om opnieuw te kopen", "Win-back voor klanten die stil zijn gevallen"],
-  },
 ];
 
 // De tabs in "Klantreis".
@@ -77,14 +51,14 @@ export const journey = [
 
 export const steps = [
   { kicker: "01 — ANALYSE", title: "Eerst kijken.", body: "We duiken in je shop, je mails en je cijfers. Waar blijft omzet liggen?" },
-  { kicker: "02 — BOUWEN", title: "Dan bouwen.", body: "Wij schrijven en bouwen de mails in Klaviyo. Jij keurt goed voordat er iets live gaat." },
+  { kicker: "02 — BOUWEN", title: "Dan bouwen.", body: "Campagnes, mails, je shop of een automatisering: wij bouwen het. Jij keurt goed voordat er iets live gaat." },
   { kicker: "03 — BIJSTUREN", title: "Elke maand beter.", body: "We meten wat werkt, verbeteren de rest en laten in gewone taal zien wat het opleverde." },
 ];
 
 export const fit = [
   { title: "Je webshop verkoopt al", body: "Tussen de €10.000 en €100.000 omzet per maand, op Shopify of WooCommerce." },
-  { title: "Je wilt meer uit bestaande klanten", body: "Niet alleen nieuwe bezoekers kopen, maar ook de mensen die je al kent laten terugkomen." },
-  { title: "Je hebt geen tijd om het zelf te doen", body: "Wij schrijven, bouwen en houden het bij. Jij keurt alleen goed." },
+  { title: "Je wilt groeien zonder tien losse partijen", body: "Ads, shop, e-mail en content die op elkaar aansluiten, met één aanspreekpunt." },
+  { title: "Je hebt geen tijd om het zelf te doen", body: "Wij bedenken, bouwen en houden het bij. Jij keurt alleen goed." },
 ];
 
 export const faqs = [
@@ -94,15 +68,19 @@ export const faqs = [
   },
   {
     q: "Hoe snel zie ik resultaat?",
-    a: "De automatische mails kunnen verkopen zodra ze live staan. Het bouwen duurt meestal een paar weken, afhankelijk van je shop en hoe snel jij teksten kunt goedkeuren. Daarna sturen we elke maand bij, zodat de omzet uit e-mail blijft groeien.",
+    a: "Dat verschilt per dienst. Advertenties en automatische mails kunnen verkopen zodra ze live staan; een nieuwe webshop of een automatisering kost een paar weken bouwtijd. Daarna sturen we elke maand bij.",
+  },
+  {
+    q: "Kunnen we met één dienst starten?",
+    a: "Ja. Veel klanten beginnen met één onderdeel, bijvoorbeeld e-mail of Meta Ads. Vanuit de gratis analyse adviseren we waar de grootste kans ligt, en daarna kun je altijd uitbreiden.",
   },
   {
     q: "Welke tools gebruiken jullie?",
-    a: "We werken in Klaviyo. Dat koppelen we aan Shopify of WooCommerce, zodat de mails de juiste producten en klanten zien. Heb je al een Klaviyo-account, dan werken we daarin verder. Heb je dat nog niet, dan helpen we je op weg.",
+    a: "Shopify of WooCommerce voor je shop, Klaviyo voor e-mail, Meta, Google, TikTok, Snapchat en Pinterest voor advertising, en waar het helpt AI-tools en automatiseringen. Heb je al accounts, dan werken we daarin verder.",
   },
   {
     q: "Moet ik zelf iets doen?",
-    a: "Je geeft ons toegang tot je shop en tot Klaviyo, en je keurt de teksten goed. Het schrijven, bouwen, koppelen en bijhouden doen wij. Je hoeft zelf geen mails in elkaar te zetten.",
+    a: "Je geeft ons toegang tot de accounts die nodig zijn en je keurt goed wat we maken. Het bedenken, bouwen, koppelen en bijhouden doen wij.",
   },
 ];
 

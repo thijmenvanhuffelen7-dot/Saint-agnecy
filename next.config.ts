@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/voor-creators", destination: "/", permanent: true },
-      { source: "/diensten", destination: "/#wat-we-doen", permanent: true },
       { source: "/contact", destination: "/#start", permanent: true },
     ];
   },
