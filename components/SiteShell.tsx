@@ -31,7 +31,7 @@ export function siteMetadata(lang: Lang): Metadata {
   };
 }
 
-export const siteViewport: Viewport = { themeColor: "#F2F0EB", colorScheme: "light" };
+export const siteViewport: Viewport = { themeColor: "#F8F6F1", colorScheme: "light" };
 
 export default function SiteShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const jsonLd = {

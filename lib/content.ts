@@ -11,11 +11,10 @@ const nl = {
       "AI en automatisering, advertising, webshops, e-mailmarketing en content. Alle diensten van Saint Agency op een rij.",
   },
   nav: [
-    { id: "mails", label: "De mails" },
-    { id: "wat-je-krijgt", label: "Wat je krijgt" },
-    { id: "waarom", label: "Waarom Saint" },
+    { id: "waarom", label: "Waarom" },
+    { id: "werk", label: "Portfolio" },
     { id: "aanpak", label: "Aanpak" },
-    { id: "vragen", label: "Vragen" },
+    { id: "over", label: "Over" },
   ],
   header: {
     allServices: "Andere diensten",
@@ -109,11 +108,10 @@ const en: Content = {
       "AI and automation, advertising, online stores, email marketing and content. All Saint Agency services in one place.",
   },
   nav: [
-    { id: "mails", label: "The emails" },
-    { id: "wat-je-krijgt", label: "What you get" },
-    { id: "waarom", label: "Why Saint" },
-    { id: "aanpak", label: "How it works" },
-    { id: "vragen", label: "FAQ" },
+    { id: "waarom", label: "Why" },
+    { id: "werk", label: "Portfolio" },
+    { id: "aanpak", label: "How we work" },
+    { id: "over", label: "About" },
   ],
   header: {
     allServices: "Other services",
