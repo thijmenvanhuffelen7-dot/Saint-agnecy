@@ -9,17 +9,12 @@ export default function ServicesView({ lang }: { lang: Lang }) {
   return (
     <>
       <section className="svc-hero">
-        <div className="orbs" aria-hidden>
-          <span className="a" />
-          <span className="b" />
-        </div>
         <div className="wrap">
           <p className="crumbs">
             <a href={home(lang)}>Home</a> / <span>{c.crumbs}</span>
           </p>
-          <p className="eyebrow star">{c.eyebrow}</p>
           <h1>
-            {c.h1a} <span className="grad">{c.h1b}</span>
+            {c.h1a} {c.h1b}
           </h1>
           <p className="lead">{c.lead}</p>
           <a href="#start" className="btn o lg">

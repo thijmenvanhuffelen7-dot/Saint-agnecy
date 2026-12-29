@@ -1,18 +1,17 @@
 // Teksten van de homepage (e-mail retention), per taal. Houd nl en en gelijk van opbouw.
-// Koppen bestaan uit twee delen: het tweede deel staat cursief.
+// Koppen bestaan uit twee delen, die elk op een eigen regel kunnen staan.
 import type { Lang } from "./i18n";
 
 const nl = {
   hero: {
     h1: ["Klanten die", "terugkomen."],
-    p: "Wij bouwen en beheren de e‑mailmarketing van Shopify-webshops. Van welkomstmail tot de volgende bestelling.",
+    p: "Wij maken en versturen de e‑mails van Shopify-webshops.",
     cta: "Gratis analyse aanvragen",
-    alts: ["Zak koffie op een houten tafel", "Gebreide trui aan een hanger", "Flesje serum op roze steen", "Stapel truien op een kruk"],
     work: "Bekijk het werk",
     how: "Zo werkt het",
   },
   why: {
-    h2: ["Een korting op vrijdag", "is geen plan."],
+    h2: ["Wat we voor", "je doen"],
     lead: "Tik aan wat jij mist. Dat nemen we mee in je analyse.",
     list: ["Automatische mails", "Nieuwsbrieven", "Tekst en ontwerp", "Pop-ups en formulieren", "Groepen op koopgedrag", "Testen en rapporteren"],
   },
@@ -31,16 +30,16 @@ const nl = {
   },
   reviews: { h2: ["Wat klanten", "zeggen."] },
   how: {
-    h2: ["Jij kent je merk.", "Wij doen de rest."],
+    h2: ["Zo gaan", "we te werk"],
     steps: [
-      { name: "Analyse", body: "Gratis. Je hoort waar klanten afhaken." },
-      { name: "Voorstel", body: "Een plan met een vast maandbedrag." },
-      { name: "Bouwen", body: "In jouw Klaviyo. Jij keurt elke mail goed." },
-      { name: "Verbeteren", body: "Elke maand nieuwe mails en duidelijke cijfers." },
+      { name: "Analyse", body: "We bekijken je mails en je shop. Dat is gratis." },
+      { name: "Voorstel", body: "Je krijgt een plan met een vast bedrag per maand." },
+      { name: "Bouwen", body: "We werken in jouw Klaviyo. Er gaat niets weg zonder jouw akkoord." },
+      { name: "Verbeteren", body: "Je krijgt elke maand nieuwe mails en de cijfers erbij." },
     ],
   },
   start: {
-    h2: ["Zullen we eens", "meekijken?"],
+    h2: ["Vraag je", "analyse aan"],
     lead: "Je hoort binnen twee werkdagen van ons.",
     toolLabel: "Mailprogramma nu",
     wishLabel: "Mist nog",
@@ -53,14 +52,13 @@ export type Retention = typeof nl;
 const en: Retention = {
   hero: {
     h1: ["Customers who", "come back."],
-    p: "We build and run email marketing for Shopify stores. From the welcome email to the next order.",
+    p: "We write, design and send the emails for Shopify stores.",
     cta: "Request a free audit",
-    alts: ["Bag of coffee on a wooden table", "Knitted jumper on a hanger", "Bottle of serum on pink stone", "Stack of jumpers on a stool"],
     work: "See the work",
     how: "How it works",
   },
   why: {
-    h2: ["A discount on Friday", "is not a plan."],
+    h2: ["What we do", "for you"],
     lead: "Tap what you're missing. We'll include it in your audit.",
     list: ["Automated emails", "Newsletters", "Copy and design", "Pop-ups and forms", "Groups by buying behaviour", "Testing and reporting"],
   },
@@ -79,16 +77,16 @@ const en: Retention = {
   },
   reviews: { h2: ["What clients", "say."] },
   how: {
-    h2: ["You know your brand.", "We do the rest."],
+    h2: ["How we", "work"],
     steps: [
-      { name: "Audit", body: "Free. You hear where customers drop off." },
-      { name: "Proposal", body: "A plan with a fixed monthly fee." },
-      { name: "Build", body: "In your Klaviyo. You approve every email." },
-      { name: "Improve", body: "New emails and clear numbers every month." },
+      { name: "Audit", body: "We look at your emails and your store. This is free." },
+      { name: "Proposal", body: "You get a plan with a fixed monthly fee." },
+      { name: "Build", body: "We work in your Klaviyo. Nothing is sent without your approval." },
+      { name: "Improve", body: "You get new emails every month, with the numbers." },
     ],
   },
   start: {
-    h2: ["Shall we", "take a look?"],
+    h2: ["Request", "your audit"],
     lead: "You'll hear from us within two business days.",
     toolLabel: "Current email tool",
     wishLabel: "Missing",

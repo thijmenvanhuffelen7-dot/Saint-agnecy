@@ -6,9 +6,8 @@ export default function NotFoundView({ lang }: { lang: Lang }) {
   return (
     <section className="hero" style={{ minHeight: "70svh" }}>
       <div className="wrap">
-        <p className="eyebrow">404</p>
         <h1>
-          {c.h1a} <span className="grad">{c.h1b}</span>
+          {c.h1a} {c.h1b}
         </h1>
         <div style={{ marginTop: 40 }}>
           <a href={home(lang)} className="btn o">

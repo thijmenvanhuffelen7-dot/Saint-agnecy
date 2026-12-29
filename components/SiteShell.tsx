@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Floater from "@/components/Floater";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MenuCloser from "@/components/MenuCloser";
@@ -56,7 +55,6 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />
-        <Floater lang={lang} />
         <Rise />
         <MenuCloser />
       </body>

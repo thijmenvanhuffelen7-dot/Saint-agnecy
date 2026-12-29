@@ -12,9 +12,8 @@ export default function GlobalNotFound() {
       <body>
         <section className="hero" style={{ minHeight: "100svh" }}>
           <div className="wrap">
-            <p className="eyebrow">404</p>
             <h1>
-              Deze pagina bestaat niet. <span className="grad">This page doesn&apos;t exist.</span>
+              Deze pagina bestaat niet. This page doesn&apos;t exist.
             </h1>
             <div style={{ marginTop: 40, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href="/" className="btn o">

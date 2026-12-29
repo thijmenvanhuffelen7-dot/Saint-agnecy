@@ -57,13 +57,12 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
   if (status === "sent" || status === "mailto") {
     return (
       <div ref={doneRef} role="status" className="form klaar">
-        <p className="eyebrow">{status === "mailto" ? f.almost : f.received}</p>
         <p className="big">
           {status === "mailto" ? (
             f.oneClick
           ) : (
             <>
-              {f.thanksA} <span className="grad">{f.thanksB}</span>
+              {f.thanksA} {f.thanksB}
             </>
           )}
         </p>
