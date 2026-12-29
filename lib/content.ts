@@ -13,6 +13,7 @@ const nl = {
   nav: [
     { id: "waarom", label: "Waarom" },
     { id: "werk", label: "Portfolio" },
+    { id: "cases", label: "Cases" },
     { id: "aanpak", label: "Aanpak" },
     { id: "over", label: "Over" },
   ],
@@ -110,6 +111,7 @@ const en: Content = {
   nav: [
     { id: "waarom", label: "Why" },
     { id: "werk", label: "Portfolio" },
+    { id: "cases", label: "Cases" },
     { id: "aanpak", label: "How we work" },
     { id: "over", label: "About" },
   ],
