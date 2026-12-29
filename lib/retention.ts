@@ -7,7 +7,7 @@ const nl = {
     h1: ["Klanten die", "terugkomen."],
     p: "Wij maken en versturen de e‑mails van Shopify-webshops.",
     cta: "Gratis analyse aanvragen",
-    work: "Bekijk het werk",
+    work: "Bekijk portfolio",
     how: "Zo werkt het",
   },
   why: {
@@ -16,8 +16,8 @@ const nl = {
     list: ["Automatische mails", "Nieuwsbrieven", "Tekst en ontwerp", "Pop-ups en formulieren", "Groepen op koopgedrag", "Testen en rapporteren"],
   },
   work: {
-    h2: ["Mails die je", "wél opent."],
-    lead: "Campagnes die wij hebben ontworpen. De merknamen zijn afgeschermd. Klik op een mail om hem helemaal te zien.",
+    h2: ["Ons", "portfolio"],
+    lead: "Klik op een mail om hem helemaal te zien. De merknamen zijn vervaagd.",
     open: "Bekijk de mail",
     close: "Sluiten",
     cta: "Zo'n mail voor jouw shop",
@@ -54,7 +54,7 @@ const en: Retention = {
     h1: ["Customers who", "come back."],
     p: "We write, design and send the emails for Shopify stores.",
     cta: "Request a free audit",
-    work: "See the work",
+    work: "See portfolio",
     how: "How it works",
   },
   why: {
@@ -63,8 +63,8 @@ const en: Retention = {
     list: ["Automated emails", "Newsletters", "Copy and design", "Pop-ups and forms", "Groups by buying behaviour", "Testing and reporting"],
   },
   work: {
-    h2: ["Emails you'd", "actually open."],
-    lead: "Campaigns we designed. Brand names are hidden. Click an email to see it in full.",
+    h2: ["Our", "portfolio"],
+    lead: "Click an email to see it in full. Brand names are blurred.",
     open: "View the email",
     close: "Close",
     cta: "Emails like this for you",

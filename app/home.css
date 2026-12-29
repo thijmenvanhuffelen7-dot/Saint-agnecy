@@ -40,12 +40,12 @@ html[lang="en"] .r-hero h1 { font-size: min(13.6vw, 184px); }
 .wishes label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* portfolio */
-.r-work { background: #fff; }
-.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px; margin-top: 60px; }
+.r-work { background: var(--bg-2); }
+.work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 20px; margin-top: 60px; }
 .work h3 { margin-top: 18px; }
 .work li > p { font-size: 16px; color: var(--soft); }
-.mail-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; }
-.mail-crop { display: block; aspect-ratio: 4 / 7; overflow: hidden; border-radius: 14px; background: #eeece6; }
+.mail-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mail-crop { display: block; aspect-ratio: 1 / 2; overflow: hidden; background: #eeece6; }
 .mail-img { display: block; width: 100%; height: auto; }
 .mail-crop .mail-img { transition: transform 1.2s var(--ease); }
 .mail-open:hover .mail-img { transform: translateY(-12%); }
@@ -121,8 +121,7 @@ body:has(.work-dialog[open]) { overflow: hidden; }
   .stairs { grid-template-columns: 1fr; padding-top: 32px; }
   .stairs li { min-height: 0; margin-left: calc(var(--i) * 5vw); padding: 20px 18px 24px; }
   .stairs li .halo { left: auto; right: 18px; bottom: auto; top: 26px; width: 84px; margin: 0; color: #fff; }
-  .work { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 40px -18px 0; padding: 0 18px 8px; scroll-padding: 18px; scrollbar-width: none; }
-  .work li { scroll-snap-align: start; }
+  .work { gap: 32px 10px; margin-top: 40px; }
   .case { grid-template-columns: 1fr; gap: 28px; }
   .case:nth-of-type(even) > .mail-open { order: 0; }
   .work-open { grid-template-columns: 1fr; gap: 28px; padding: 64px 18px 18px; }

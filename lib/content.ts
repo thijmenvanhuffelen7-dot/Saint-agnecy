@@ -1,5 +1,5 @@
 // Alle teksten van de site, per taal. Pas hier teksten aan; houd nl en en gelijk van opbouw.
-import { showWork } from "./portfolio";
+import { showCases, showWork } from "./portfolio";
 import type { Lang } from "./i18n";
 
 const nl = {
@@ -14,7 +14,7 @@ const nl = {
   nav: [
     ...(showWork ? [{ id: "werk", label: "Portfolio" }] : []),
     { id: "waarom", label: "Wat we doen" },
-    ...(showWork ? [{ id: "cases", label: "Cases" }] : []),
+    ...(showCases ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "Werkwijze" },
   ],
   header: {
@@ -105,7 +105,7 @@ const en: Content = {
   nav: [
     ...(showWork ? [{ id: "werk", label: "Portfolio" }] : []),
     { id: "waarom", label: "What we do" },
-    ...(showWork ? [{ id: "cases", label: "Cases" }] : []),
+    ...(showCases ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "How we work" },
   ],
   header: {

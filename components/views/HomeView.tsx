@@ -2,7 +2,7 @@ import Mail from "@/components/home/Mail";
 import LeadForm from "@/components/LeadForm";
 import type { CSSProperties } from "react";
 import type { Lang } from "@/lib/i18n";
-import { pieces, showWork } from "@/lib/portfolio";
+import { pieces, showCases, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
 import { reviews } from "@/lib/reviews";
 
@@ -84,7 +84,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {showWork && (
+      {showCases && (
         <section id="cases" className="r-cases">
           <div className="wrap">
             <Title parts={c.cases.h2} />
