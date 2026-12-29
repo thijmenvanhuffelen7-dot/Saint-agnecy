@@ -1,4 +1,5 @@
 // Alle teksten van de site, per taal. Pas hier teksten aan; houd nl en en gelijk van opbouw.
+import { showWork } from "./portfolio";
 import type { Lang } from "./i18n";
 
 const nl = {
@@ -11,9 +12,9 @@ const nl = {
       "AI en automatisering, advertising, webshops, e-mailmarketing en content. Alle diensten van Saint Agency op een rij.",
   },
   nav: [
-    { id: "werk", label: "Portfolio" },
+    ...(showWork ? [{ id: "werk", label: "Portfolio" }] : []),
     { id: "waarom", label: "Waarom" },
-    { id: "cases", label: "Cases" },
+    ...(showWork ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "Aanpak" },
     { id: "over", label: "Over" },
   ],
@@ -109,9 +110,9 @@ const en: Content = {
       "AI and automation, advertising, online stores, email marketing and content. All Saint Agency services in one place.",
   },
   nav: [
-    { id: "werk", label: "Portfolio" },
+    ...(showWork ? [{ id: "werk", label: "Portfolio" }] : []),
     { id: "waarom", label: "Why" },
-    { id: "cases", label: "Cases" },
+    ...(showWork ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "How we work" },
     { id: "over", label: "About" },
   ],

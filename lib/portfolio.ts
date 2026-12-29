@@ -1,6 +1,9 @@
 // Portfolio op de homepage.
+// Staat nu uit. Aanzetten: verplaats /bewaard/werk naar /public/werk en zet showWork op true.
 // Mail toevoegen: zet de afbeelding in /public/werk (merknamen eerst afschermen) en zet hier een regel bij.
 // Met `story` wordt het een case, zonder `story` komt de mail in het raster.
+export const showWork: boolean = false;
+
 export type Copy = { type: string; shop: string; why: string; story?: { title: [string, string]; goal: string; choices: string[] } };
 export type Piece = { file: string; w: number; h: number; nl: Copy; en: Copy };
 

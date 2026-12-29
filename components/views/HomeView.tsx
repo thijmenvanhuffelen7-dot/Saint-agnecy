@@ -1,7 +1,7 @@
 import Mail from "@/components/home/Mail";
 import LeadForm from "@/components/LeadForm";
 import type { Lang } from "@/lib/i18n";
-import { pieces } from "@/lib/portfolio";
+import { pieces, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
 import { reviews } from "@/lib/reviews";
 import { site } from "@/lib/site";
@@ -64,28 +64,30 @@ export default function HomeView({ lang }: { lang: Lang }) {
             <a href="#start" className="r-btn">
               {c.hero.cta}
             </a>
-            <a href="#werk" className="r-link">
-              {c.hero.work}
+            <a href={showWork ? "#werk" : "#aanpak"} className="r-link">
+              {showWork ? c.hero.work : c.hero.how}
             </a>
           </div>
         </div>
       </section>
 
-      <section id="werk" className="r-work">
-        <div className="wrap">
-          <Title parts={c.work.h2} />
-          <p className="r-lead rise">{c.work.lead}</p>
-          <ul className="work">
-            {pieces.filter((p) => !p[lang].story).map((p) => (
-              <li key={p.file} className="rise">
-                <Mail piece={p} lang={lang} />
-                <h3>{p[lang].type}</h3>
-                <p>{p[lang].shop}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {showWork && (
+        <section id="werk" className="r-work">
+          <div className="wrap">
+            <Title parts={c.work.h2} />
+            <p className="r-lead rise">{c.work.lead}</p>
+            <ul className="work">
+              {pieces.filter((p) => !p[lang].story).map((p) => (
+                <li key={p.file} className="rise">
+                  <Mail piece={p} lang={lang} />
+                  <h3>{p[lang].type}</h3>
+                  <p>{p[lang].shop}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section id="waarom" className="r-why">
         <div className="wrap">
@@ -111,37 +113,39 @@ export default function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="cases" className="r-cases">
-        <div className="wrap">
-          <Title parts={c.cases.h2} />
-          <p className="r-lead rise">{c.cases.lead}</p>
-          {pieces.map((p) => {
-            const x = p[lang];
-            if (!x.story) return null;
-            return (
-              <article key={p.file} className="case rise">
-                <Mail piece={p} lang={lang} />
-                <div>
-                  <h3>
-                    {x.story.title[0]} <em>{x.story.title[1]}</em>
-                  </h3>
-                  <p className="case-kind">
-                    {x.type}, {x.shop.toLowerCase()}
-                  </p>
-                  <h4>{c.cases.goal}</h4>
-                  <p>{x.story.goal}</p>
-                  <h4>{c.cases.choices}</h4>
-                  <ul>
-                    {x.story.choices.map((l) => (
-                      <li key={l}>{l}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      {showWork && (
+        <section id="cases" className="r-cases">
+          <div className="wrap">
+            <Title parts={c.cases.h2} />
+            <p className="r-lead rise">{c.cases.lead}</p>
+            {pieces.map((p) => {
+              const x = p[lang];
+              if (!x.story) return null;
+              return (
+                <article key={p.file} className="case rise">
+                  <Mail piece={p} lang={lang} />
+                  <div>
+                    <h3>
+                      {x.story.title[0]} <em>{x.story.title[1]}</em>
+                    </h3>
+                    <p className="case-kind">
+                      {x.type}, {x.shop.toLowerCase()}
+                    </p>
+                    <h4>{c.cases.goal}</h4>
+                    <p>{x.story.goal}</p>
+                    <h4>{c.cases.choices}</h4>
+                    <ul>
+                      {x.story.choices.map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {reviews.length > 0 && (
         <section id="reviews" className="r-reviews">

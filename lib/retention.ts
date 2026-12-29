@@ -10,6 +10,7 @@ const nl = {
     p2: "Geen vaste sjablonen en geen accountmanager. Je praat direct met degene die je mails maakt.",
     cta: "Gratis analyse aanvragen",
     work: "Bekijk het werk",
+    how: "Zo werkt het",
   },
   why: {
     h2: ["Een korting op vrijdag", "is geen plan."],
@@ -74,6 +75,7 @@ const en: Retention = {
     p2: "No stock templates and no account manager. You talk directly to the person who makes your emails.",
     cta: "Request a free audit",
     work: "See the work",
+    how: "How it works",
   },
   why: {
     h2: ["A discount on Friday", "is not a plan."],
