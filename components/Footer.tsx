@@ -36,7 +36,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             <h5>Contact</h5>
             <ul>
               <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={`mailto:${site.email}`}>{lang === "nl" ? "E-mail" : "Email"}</a>
               </li>
               <li>
                 <a href={site.instagramUrl} target="_blank" rel="noreferrer">

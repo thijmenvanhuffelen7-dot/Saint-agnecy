@@ -39,7 +39,6 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
     "@type": "ProfessionalService",
     name: site.name,
     url: site.url,
-    email: site.email,
     description: t(lang).meta.description,
     sameAs: [site.instagramUrl],
     areaServed: ["NL", "BE", "EU"],

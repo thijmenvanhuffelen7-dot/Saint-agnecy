@@ -17,10 +17,7 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
     naam: f.name,
     email: f.email,
     webshop: f.shop,
-    telefoon: f.phone,
-    platform: f.platform,
-    omzet: f.revenue,
-    ...(mailTool ? { mailprogramma: mailTool.label } : { hulp: f.help }),
+    ...(mailTool ? { mailprogramma: mailTool.label } : { telefoon: f.phone, platform: f.platform, omzet: f.revenue, hulp: f.help }),
     bericht: f.message,
   };
 
@@ -67,10 +64,24 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
             </>
           )}
         </p>
-        <p>{status === "mailto" ? `${f.mailtoText} ${site.email}.` : f.thanksText}</p>
+        <p>{status === "mailto" ? f.mailtoText : f.thanksText}</p>
       </div>
     );
   }
+
+  const mailField = mailTool && (
+    <div className="field">
+      <label htmlFor="mailprogramma">{mailTool.label}</label>
+      <select className="in" id="mailprogramma" name="mailprogramma" required defaultValue="">
+        <option value="" disabled>
+          {f.choose}
+        </option>
+        {mailTool.options.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+    </div>
+  );
 
   return (
     <form onSubmit={onSubmit} className="form">
@@ -96,52 +107,46 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
           <label htmlFor="webshop">{f.shop}</label>
           <input className="in" id="webshop" name="webshop" required placeholder={f.shopPh} />
         </div>
-        <div className="field">
-          <label htmlFor="telefoon">
-            {f.phone} <span>{f.optional}</span>
-          </label>
-          <input className="in" id="telefoon" name="telefoon" type="tel" autoComplete="tel" placeholder="+31 6 12345678" />
-        </div>
+        {mailTool ? (
+          mailField
+        ) : (
+          <div className="field">
+            <label htmlFor="telefoon">
+              {f.phone} <span>{f.optional}</span>
+            </label>
+            <input className="in" id="telefoon" name="telefoon" type="tel" autoComplete="tel" placeholder="+31 6 12345678" />
+          </div>
+        )}
       </div>
 
-      <div className="row2">
-        <div className="field">
-          <label htmlFor="platform">{f.platform}</label>
-          <select className="in" id="platform" name="platform" required defaultValue="">
-            <option value="" disabled>
-              {f.choose}
-            </option>
-            {f.platforms.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
+      {!mailTool && (
+        <div className="row2">
+          <div className="field">
+            <label htmlFor="platform">{f.platform}</label>
+            <select className="in" id="platform" name="platform" required defaultValue="">
+              <option value="" disabled>
+                {f.choose}
+              </option>
+              {f.platforms.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="omzet">{f.revenue}</label>
+            <select className="in" id="omzet" name="omzet" required defaultValue="">
+              <option value="" disabled>
+                {f.choose}
+              </option>
+              {f.revenues.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className="field">
-          <label htmlFor="omzet">{f.revenue}</label>
-          <select className="in" id="omzet" name="omzet" required defaultValue="">
-            <option value="" disabled>
-              {f.choose}
-            </option>
-            {f.revenues.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </div>
-      </div>
+      )}
 
-      {mailTool ? (
-        <div className="field">
-          <label htmlFor="mailprogramma">{mailTool.label}</label>
-          <select className="in" id="mailprogramma" name="mailprogramma" required defaultValue="">
-            <option value="" disabled>
-              {f.choose}
-            </option>
-            {mailTool.options.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </div>
-      ) : (
+      {!mailTool && (
         <div className="field">
           <label htmlFor="hulp">{f.help}</label>
           <select className="in" id="hulp" name="hulp" required defaultValue={topic ?? ""}>
@@ -174,7 +179,7 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
       </button>
       {status === "error" ? (
         <p role="alert" className="fout">
-          {f.error} <a href={`mailto:${site.email}`}>{site.email}</a>
+          {f.error} <a href={`mailto:${site.email}`}>{lang === "nl" ? "e-mail" : "email"}</a>
           {f.errorAfter}
         </p>
       ) : (

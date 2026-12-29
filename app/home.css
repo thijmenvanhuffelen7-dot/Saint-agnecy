@@ -16,18 +16,15 @@
 /* opening */
 .ret .r-hero { padding: clamp(72px, 11vh, 132px) 0 clamp(72px, 9vw, 130px); }
 .r-hero h1 { font-size: clamp(56px, 9.2vw, 132px); line-height: 0.98; }
-.r-hero-txt { margin: 40px 0 34px; max-width: 62ch; display: grid; gap: 16px; font-size: clamp(17px, 1.45vw, 20px); color: var(--soft); }
-.r-hero-txt strong { font-weight: 600; color: var(--ink); }
+.r-hero-txt { margin: 36px 0 34px; max-width: 46ch; font-size: clamp(19px, 1.6vw, 23px); color: var(--soft); }
 .r-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
 
 /* waarom */
 .r-why { background: var(--saint); color: #fff; }
 .r-why h2 em { color: #cfd3ff; }
-.checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 48px 0 32px; }
+.checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 48px; }
 .checks li { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-radius: 14px; background: #5160ff; font-weight: 600; font-size: 17px; }
 .checks svg { flex: none; }
-.r-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(28px, 3.4vw, 48px); border-radius: 20px; background: var(--bg); color: var(--ink); }
-.r-card p { font-family: var(--f-display); font-size: clamp(25px, 2.7vw, 38px); line-height: 1.18; letter-spacing: -0.015em; max-width: 25ch; }
 
 /* portfolio */
 .r-work { background: #fff; }
@@ -81,17 +78,7 @@ body:has(.work-dialog[open]) { overflow: hidden; }
 .r-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 64px; }
 .r-steps p { margin-top: 8px; font-size: 17px; color: var(--soft); }
 
-/* over en vragen */
-.r-about { background: #e6e8ff; }
-.r-about p { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.5; }
-.r-about p + p { margin-top: 22px; }
-.ret .r-faq { background: #fff; }
-.r-faq details { border-radius: 14px; background: #f4f2ec; margin-bottom: 10px; }
-.r-faq summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 24px; font-weight: 600; position: relative; }
-.r-faq summary::-webkit-details-marker { display: none; }
-.r-faq summary::after { content: ""; position: absolute; right: 26px; top: 27px; width: 9px; height: 9px; border: solid var(--saint); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.25s var(--ease); }
-.r-faq details[open] summary::after { transform: translateY(5px) rotate(225deg); }
-.r-faq details p { padding: 0 24px 22px; }
+
 .r-start h2 + p { margin-bottom: 22px; }
 .ret .form { box-shadow: none; border-radius: 20px; background: #fff; }
 .ret .form .btn { background: var(--saint); color: #fff; box-shadow: none; justify-content: center; }
@@ -109,9 +96,8 @@ body:has(.ret) .floater { display: none; }
   .r-hero h1 { font-size: 15.6vw; }
   .r-hero h1 em { display: block; }
   .r-hero-txt { margin: 28px 0; }
-  .checks { grid-template-columns: 1fr; gap: 8px; margin: 36px 0 24px; }
+  .checks { grid-template-columns: 1fr; gap: 8px; margin-top: 36px; }
   .checks li { padding: 15px 18px; }
-  .r-card { flex-direction: column; align-items: flex-start; }
   .work { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 40px -18px 0; padding: 0 18px 8px; scroll-padding: 18px; scrollbar-width: none; }
   .work li { scroll-snap-align: start; }
   .case { grid-template-columns: 1fr; gap: 28px; }

@@ -16,7 +16,7 @@ export default function StartSection({ lang, topic }: { lang: Lang; topic?: stri
             </h2>
             <p className="lead">{c.lead}</p>
             <p className="mailto">
-              {c.mail} <a href={`mailto:${site.email}`}>{site.email}</a>
+              {c.mail} <a href={`mailto:${site.email}`}>{lang === "nl" ? "e-mail" : "email"}</a>
             </p>
           </div>
           <LeadForm lang={lang} topic={topic} />

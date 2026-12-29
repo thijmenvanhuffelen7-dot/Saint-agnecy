@@ -4,7 +4,6 @@ import type { Lang } from "@/lib/i18n";
 import { pieces, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
 import { reviews } from "@/lib/reviews";
-import { site } from "@/lib/site";
 
 function Title({ parts, as: Tag = "h2" }: { parts: string[]; as?: "h1" | "h2" }) {
   return (
@@ -36,30 +35,12 @@ function Envelope() {
 
 export default function HomeView({ lang }: { lang: Lang }) {
   const c = retention[lang];
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: c.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
-
   return (
     <div className="ret">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-
       <section id="top" className="r-hero">
         <div className="wrap">
           <Title as="h1" parts={c.hero.h1} />
-          <div className="r-hero-txt">
-            <p>
-              <strong>{c.hero.bold}</strong>
-            </p>
-            <p>{c.hero.p1}</p>
-            <p>{c.hero.p2}</p>
-          </div>
+          <p className="r-hero-txt">{c.hero.p}</p>
           <div className="r-actions">
             <a href="#start" className="r-btn">
               {c.hero.cta}
@@ -77,13 +58,15 @@ export default function HomeView({ lang }: { lang: Lang }) {
             <Title parts={c.work.h2} />
             <p className="r-lead rise">{c.work.lead}</p>
             <ul className="work">
-              {pieces.filter((p) => !p[lang].story).map((p) => (
-                <li key={p.file} className="rise">
-                  <Mail piece={p} lang={lang} />
-                  <h3>{p[lang].type}</h3>
-                  <p>{p[lang].shop}</p>
-                </li>
-              ))}
+              {pieces
+                .filter((p) => !p[lang].story)
+                .map((p) => (
+                  <li key={p.file} className="rise">
+                    <Mail piece={p} lang={lang} />
+                    <h3>{p[lang].type}</h3>
+                    <p>{p[lang].shop}</p>
+                  </li>
+                ))}
             </ul>
           </div>
         </section>
@@ -92,7 +75,6 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <section id="waarom" className="r-why">
         <div className="wrap">
           <Title parts={c.why.h2} />
-          <p className="r-lead rise">{c.why.lead}</p>
           <ul className="checks rise">
             {c.why.list.map((l) => (
               <li key={l}>
@@ -104,12 +86,6 @@ export default function HomeView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <div className="r-card rise">
-            <p>{c.why.card}</p>
-            <a href="#start" className="r-btn">
-              {c.why.cta}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -168,10 +144,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <section id="aanpak" className="r-how">
         <div className="wrap">
           <div className="how-top">
-            <div>
-              <Title parts={c.how.h2} />
-              <p className="r-lead rise">{c.how.lead}</p>
-            </div>
+            <Title parts={c.how.h2} />
             <Envelope />
           </div>
           <ol className="r-steps rise">
@@ -185,38 +158,11 @@ export default function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="over" className="r-about">
-        <div className="wrap r-two">
-          <Title parts={c.about.h2} />
-          <div className="rise">
-            <p>{c.about.p1}</p>
-            <p>{c.about.p2}</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="vragen" className="r-faq">
-        <div className="wrap r-two">
-          <Title parts={c.faq.h2} />
-          <div className="rise">
-            {c.faq.items.map((f, i) => (
-              <details key={f.q} open={i === 0}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="start" className="r-start">
         <div className="wrap r-two">
           <div>
             <Title parts={c.start.h2} />
             <p className="r-lead rise">{c.start.lead}</p>
-            <a className="r-link rise" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
           </div>
           <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools }} />
         </div>
