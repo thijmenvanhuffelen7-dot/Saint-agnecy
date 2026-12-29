@@ -71,6 +71,22 @@ export default function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section id="werk" className="r-work">
+        <div className="wrap">
+          <Title parts={c.work.h2} />
+          <p className="r-lead rise">{c.work.lead}</p>
+          <ul className="work">
+            {pieces.filter((p) => !p[lang].story).map((p) => (
+              <li key={p.file} className="rise">
+                <Mail piece={p} lang={lang} />
+                <h3>{p[lang].type}</h3>
+                <p>{p[lang].shop}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="waarom" className="r-why">
         <div className="wrap">
           <Title parts={c.why.h2} />
@@ -92,22 +108,6 @@ export default function HomeView({ lang }: { lang: Lang }) {
               {c.why.cta}
             </a>
           </div>
-        </div>
-      </section>
-
-      <section id="werk" className="r-work">
-        <div className="wrap">
-          <Title parts={c.work.h2} />
-          <p className="r-lead rise">{c.work.lead}</p>
-          <ul className="work">
-            {pieces.filter((p) => !p[lang].story).map((p) => (
-              <li key={p.file} className="rise">
-                <Mail piece={p} lang={lang} />
-                <h3>{p[lang].type}</h3>
-                <p>{p[lang].shop}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

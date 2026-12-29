@@ -27,7 +27,7 @@ const nl = {
   },
   cases: {
     h2: ["Waarom hij", "zo is gemaakt."],
-    lead: "Drie mails van dichtbij: wat het doel was en welke keuzes erin zitten.",
+    lead: "Twee mails van dichtbij: wat het doel was en welke keuzes erin zitten.",
     goal: "Het doel",
     choices: "De keuzes",
   },
@@ -91,7 +91,7 @@ const en: Retention = {
   },
   cases: {
     h2: ["Why it's", "made this way."],
-    lead: "Three emails up close: what the goal was and which choices went into them.",
+    lead: "Two emails up close: what the goal was and which choices went into them.",
     goal: "The goal",
     choices: "The choices",
   },

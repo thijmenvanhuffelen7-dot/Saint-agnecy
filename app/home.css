@@ -31,7 +31,7 @@
 
 /* portfolio */
 .r-work { background: #fff; }
-.work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 24px; margin-top: 60px; }
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px; margin-top: 60px; }
 .work h3 { margin-top: 18px; }
 .work li > p { font-size: 16px; color: var(--soft); }
 .mail-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; }

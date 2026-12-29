@@ -46,6 +46,11 @@ export const pieces: Piece[] = [
     en: { type: "Gift guide", shop: "Streetwear", why: "Sorted by who you're buying for. The last order date is at the top and returns at the end." },
   },
   {
+    file: "reviews-streetwear", w: 720, h: 3880,
+    nl: { type: "Reviewmail", shop: "Streetwear", why: "Voor lezers die het merk nog niet kennen. Eerst de beoordeling en foto's van dragers, daarna pas de producten." },
+    en: { type: "Review email", shop: "Streetwear", why: "For readers who don't know the brand yet. First the rating and photos of people wearing it, only then the products." },
+  },
+  {
     file: "een-schoen", w: 419, h: 1650,
     nl: {
       type: "Productmail", shop: "Herenschoenen", why: "Eén product, drie manieren om het te dragen.",
@@ -80,25 +85,6 @@ export const pieces: Piece[] = [
         title: ["A gift for", "every budget."],
         goal: "Turn everyday kitchen products into a Christmas gift.",
         choices: ["Choose by budget, from under €25 to over €50", "The discount only comes after the gift ideas", "The terms are simply in the email"],
-      },
-    },
-  },
-  {
-    file: "reviews-streetwear", w: 720, h: 3880,
-    nl: {
-      type: "Reviewmail", shop: "Streetwear", why: "Kopers doen het woord, het merk niet.",
-      story: {
-        title: ["Laat kopers", "het vertellen."],
-        goal: "Nieuwe lezers over de streep trekken die het merk nog niet kennen.",
-        choices: ["De beoordeling staat boven de kop", "Foto's van dragers in plaats van studiobeelden", "Daarna pas de producten, met prijs en knop"],
-      },
-    },
-    en: {
-      type: "Review email", shop: "Streetwear", why: "Buyers do the talking, not the brand.",
-      story: {
-        title: ["Let buyers", "tell it."],
-        goal: "Win over new readers who don't know the brand yet.",
-        choices: ["The rating sits above the headline", "Photos of people wearing it instead of studio shots", "Only then the products, with price and button"],
       },
     },
   },
