@@ -1,3 +1,4 @@
+import Effects from "@/components/home/Effects";
 import Inbox from "@/components/home/Inbox";
 import Mail from "@/components/home/Mail";
 import Services from "@/components/home/Services";
@@ -7,11 +8,11 @@ import { pieces, showCases, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
 import { reviews } from "@/lib/reviews";
 
-function Title({ parts, as: Tag = "h2" }: { parts: string[]; as?: "h1" | "h2" }) {
+function Title({ parts }: { parts: string[] }) {
   return (
-    <Tag className={Tag === "h2" ? "rise" : undefined}>
+    <h2 className="rise">
       {parts[0]} <span>{parts[1]}</span>
-    </Tag>
+    </h2>
   );
 }
 
@@ -19,8 +20,15 @@ export default function HomeView({ lang }: { lang: Lang }) {
   const c = retention[lang];
   return (
     <div className="ret">
+      <Effects />
       <section id="top" className="r-hero">
+        <div className="stars" aria-hidden />
         <div className="ring" aria-hidden />
+        <div className="ring orbit" aria-hidden>
+          {Array.from({ length: 9 }, (_, i) => (
+            <i key={i} style={{ animationDelay: `${i * -0.05}s` }} />
+          ))}
+        </div>
         <div className="wrap">
           <div className={showWork ? "win" : "win solo"}>
             <div className="win-bar">
@@ -33,7 +41,9 @@ export default function HomeView({ lang }: { lang: Lang }) {
               <p className="win-row">
                 <span>{c.hero.to}</span> {c.hero.toValue}
               </p>
-              <Title as="h1" parts={c.hero.h1} />
+              <h1>
+                <span>{c.hero.h1[0]}</span> <span>{c.hero.h1[1]}</span>
+              </h1>
               <p className="r-lead">{c.hero.p}</p>
               <div className="r-actions">
                 <a href="#start" className="r-btn">
