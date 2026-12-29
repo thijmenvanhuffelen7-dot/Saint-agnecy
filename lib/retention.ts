@@ -13,11 +13,20 @@ const nl = {
   why: {
     h2: ["Wat we voor", "je doen"],
     lead: "Tik aan wat jij mist. Dat nemen we mee in je analyse.",
-    list: ["Automatische mails", "Nieuwsbrieven", "Tekst en ontwerp", "Pop-ups en formulieren", "Groepen op koopgedrag", "Testen en rapporteren"],
+    list: [
+      { name: "Automatische mails", body: "Een welkomstmail, een herinnering bij een verlaten winkelwagen en mails na de aankoop." },
+      { name: "Nieuwsbrieven", body: "Een vaste planning met je acties en nieuwe producten." },
+      { name: "Tekst en ontwerp", body: "Wij schrijven de tekst en ontwerpen elke mail." },
+      { name: "Pop-ups en formulieren", body: "Hiermee verzamel je e-mailadressen van bezoekers." },
+      { name: "Groepen op koopgedrag", body: "Een vaste klant krijgt een andere mail dan een nieuwe." },
+      { name: "Testen en rapporteren", body: "We testen de mails. Jij ziet elke maand de cijfers." },
+    ],
   },
   work: {
     h2: ["Ons", "portfolio"],
     lead: "Klik op een mail om hem helemaal te zien. De merknamen zijn vervaagd.",
+    prev: "Vorige mails",
+    next: "Volgende mails",
     open: "Bekijk de mail",
     close: "Sluiten",
     cta: "Zo'n mail voor jouw shop",
@@ -41,6 +50,12 @@ const nl = {
   start: {
     h2: ["Vraag je", "analyse aan"],
     lead: "Je hoort binnen twee werkdagen van ons.",
+    faq: [
+      { q: "Wat kost het?", a: "De analyse is gratis. Daarna krijg je een voorstel met een vast bedrag per maand." },
+      { q: "Met welk programma werken jullie?", a: "Met Klaviyo. Gebruik je nog iets anders, geef dat dan aan in het formulier." },
+      { q: "Wat hebben jullie van mij nodig?", a: "Toegang tot je Shopify en Klaviyo, je logo en foto's van je producten." },
+      { q: "Zie ik een mail voordat hij weggaat?", a: "Ja. Er gaat niets weg zonder jouw akkoord." },
+    ],
     toolLabel: "Mailprogramma nu",
     wishLabel: "Mist nog",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Een ander programma", "Nog geen"],
@@ -60,11 +75,20 @@ const en: Retention = {
   why: {
     h2: ["What we do", "for you"],
     lead: "Tap what you're missing. We'll include it in your audit.",
-    list: ["Automated emails", "Newsletters", "Copy and design", "Pop-ups and forms", "Groups by buying behaviour", "Testing and reporting"],
+    list: [
+      { name: "Automated emails", body: "A welcome email, an abandoned cart reminder and emails after the purchase." },
+      { name: "Newsletters", body: "A fixed schedule with your offers and new products." },
+      { name: "Copy and design", body: "We write the copy and design every email." },
+      { name: "Pop-ups and forms", body: "These collect email addresses from your visitors." },
+      { name: "Groups by buying behaviour", body: "A regular customer gets a different email than a new one." },
+      { name: "Testing and reporting", body: "We test the emails. You see the numbers every month." },
+    ],
   },
   work: {
     h2: ["Our", "portfolio"],
     lead: "Click an email to see it in full. Brand names are blurred.",
+    prev: "Previous emails",
+    next: "Next emails",
     open: "View the email",
     close: "Close",
     cta: "Emails like this for you",
@@ -88,6 +112,12 @@ const en: Retention = {
   start: {
     h2: ["Request", "your audit"],
     lead: "You'll hear from us within two business days.",
+    faq: [
+      { q: "What does it cost?", a: "The audit is free. After that you get a proposal with a fixed monthly fee." },
+      { q: "Which email tool do you use?", a: "Klaviyo. If you use something else, tell us in the form." },
+      { q: "What do you need from me?", a: "Access to your Shopify and Klaviyo, your logo and photos of your products." },
+      { q: "Do I see an email before it's sent?", a: "Yes. Nothing is sent without your approval." },
+    ],
     toolLabel: "Current email tool",
     wishLabel: "Missing",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Another tool", "None yet"],

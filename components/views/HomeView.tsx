@@ -1,3 +1,4 @@
+import Carousel from "@/components/home/Carousel";
 import Mail from "@/components/home/Mail";
 import LeadForm from "@/components/LeadForm";
 import type { CSSProperties } from "react";
@@ -29,9 +30,9 @@ export default function HomeView({ lang }: { lang: Lang }) {
     <div className="ret">
       <section id="top" className="r-hero">
         <div className="wrap">
-          <Title as="h1" parts={c.hero.h1} />
-          <div className="r-intro">
-            <p>{c.hero.p}</p>
+          <div>
+            <Title as="h1" parts={c.hero.h1} />
+            <p className="r-lead">{c.hero.p}</p>
             <div className="r-actions">
               <a href="#start" className="r-btn">
                 {c.hero.cta}
@@ -41,26 +42,45 @@ export default function HomeView({ lang }: { lang: Lang }) {
               </a>
             </div>
           </div>
+          {showWork && (
+            <div className="reel" aria-hidden>
+              {[0, 1].map((col) => {
+                const set = pieces.filter((_, i) => i % 2 === col);
+                return (
+                  <div key={col} className="reel-col">
+                    {[...set, ...set].map((p, i) => (
+                      <img key={i} src={`/werk/${p.file}.webp`} width={p.w} height={p.h} alt="" />
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
       {showWork && (
         <section id="werk" className="r-work">
-          <div className="wrap">
-            <Title parts={c.work.h2} />
-            <p className="r-lead rise">{c.work.lead}</p>
-            <ul className="work">
-              {pieces
-                .filter((p) => !p[lang].story)
-                .map((p) => (
-                  <li key={p.file} className="rise">
-                    <Mail piece={p} lang={lang} />
-                    <h3>{p[lang].type}</h3>
-                    <p>{p[lang].shop}</p>
-                  </li>
-                ))}
-            </ul>
-          </div>
+          <Carousel
+            prev={c.work.prev}
+            next={c.work.next}
+            head={
+              <>
+                <Title parts={c.work.h2} />
+                <p className="r-lead rise">{c.work.lead}</p>
+              </>
+            }
+          >
+            {pieces
+              .filter((p) => !p[lang].story)
+              .map((p) => (
+                <li key={p.file} className="rise">
+                  <Mail piece={p} lang={lang} />
+                  <h3>{p[lang].type}</h3>
+                  <p>{p[lang].shop}</p>
+                </li>
+              ))}
+          </Carousel>
         </section>
       )}
 
@@ -72,11 +92,12 @@ export default function HomeView({ lang }: { lang: Lang }) {
           </div>
           <ul className="wishes">
             {c.why.list.map((l, i) => (
-              <li key={l} className="rise" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+              <li key={l.name} className="rise" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
                 <label>
-                  <input type="checkbox" name="wensen" value={l} form="analyse" />
+                  <input type="checkbox" name="wensen" value={l.name} form="analyse" aria-label={l.name} />
                   <Halo />
-                  <span>{l}</span>
+                  <strong>{l.name}</strong>
+                  <span>{l.body}</span>
                 </label>
               </li>
             ))}
@@ -156,6 +177,14 @@ export default function HomeView({ lang }: { lang: Lang }) {
           <div>
             <Title parts={c.start.h2} />
             <p className="r-lead rise">{c.start.lead}</p>
+            <div className="faq rise">
+              {c.start.faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
           <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools, wishLabel: c.start.wishLabel }} />
         </div>

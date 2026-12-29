@@ -48,7 +48,7 @@ export default function ServiceView({ lang, service: s }: { lang: Lang; service:
             <div className="svc-fit">
               <h3>{c.forWho}</h3>
               <p>{x.fit}</p>
-              <a href="#start" className="link" style={{ color: "var(--bg)" }}>
+              <a href="#start" className="link" style={{ color: "#fff" }}>
                 {c.fitLink} <Arrow />
               </a>
             </div>
