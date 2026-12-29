@@ -1,5 +1,6 @@
 import SiteShell, { siteMetadata, siteViewport } from "@/components/SiteShell";
 import "../globals.css";
+import "../home.css";
 
 export const metadata = siteMetadata("nl");
 export const viewport = siteViewport;

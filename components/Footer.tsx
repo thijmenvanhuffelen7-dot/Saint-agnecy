@@ -1,6 +1,5 @@
 import { t } from "@/lib/content";
-import { home, servicePath, servicesPath, type Lang } from "@/lib/i18n";
-import { allServices } from "@/lib/services";
+import { home, servicesPath, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import Arrow from "./Arrow";
 import Logo from "./Logo";
@@ -23,14 +22,19 @@ export default function Footer({ lang }: { lang: Lang }) {
           <div>
             <h5>Saint Agency</h5>
             <ul>
-              <li>
-                <a href={servicesPath(lang)}>{c.header.allServices}</a>
-              </li>
               {c.nav.map((n) => (
                 <li key={n.id}>
                   <a href={anchor(n.id)}>{n.label}</a>
                 </li>
               ))}
+              <li>
+                <a href={servicesPath(lang)}>{c.header.allServices}</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5>Contact</h5>
+            <ul>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
@@ -44,16 +48,6 @@ export default function Footer({ lang }: { lang: Lang }) {
                   {lang === "en" ? "Nederlands" : "English"}
                 </a>
               </li>
-            </ul>
-          </div>
-          <div>
-            <h5>{c.footer.services}</h5>
-            <ul className="two">
-              {allServices.map((s) => (
-                <li key={s.slug}>
-                  <a href={servicePath(lang, s.slug)}>{s[lang].title}</a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>

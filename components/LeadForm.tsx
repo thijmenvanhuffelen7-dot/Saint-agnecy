@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-export default function LeadForm({ lang, topic }: { lang: Lang; topic?: string }) {
+export default function LeadForm({ lang, topic, helpOptions }: { lang: Lang; topic?: string; helpOptions?: string[] }) {
   const f = t(lang).form;
   const [status, setStatus] = useState<Status>("idle");
   const doneRef = useRef<HTMLDivElement>(null);
@@ -136,7 +136,8 @@ export default function LeadForm({ lang, topic }: { lang: Lang; topic?: string }
             {f.chooseService}
           </option>
           <option>{f.notSure}</option>
-          {categories.map((c) => (
+          {helpOptions?.map((o) => <option key={o}>{o}</option>)}
+          {!helpOptions && categories.map((c) => (
             <optgroup key={c.key} label={c[lang].title}>
               {allServices
                 .filter((x) => x.cat === c.key)
