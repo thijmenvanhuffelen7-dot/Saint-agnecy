@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-export default function LeadForm({ lang, topic, helpOptions }: { lang: Lang; topic?: string; helpOptions?: string[] }) {
+export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?: string; mailTool?: { label: string; options: string[] } }) {
   const f = t(lang).form;
   const [status, setStatus] = useState<Status>("idle");
   const doneRef = useRef<HTMLDivElement>(null);
@@ -20,7 +20,7 @@ export default function LeadForm({ lang, topic, helpOptions }: { lang: Lang; top
     telefoon: f.phone,
     platform: f.platform,
     omzet: f.revenue,
-    hulp: f.help,
+    ...(mailTool ? { mailprogramma: mailTool.label } : { hulp: f.help }),
     bericht: f.message,
   };
 
@@ -129,25 +129,38 @@ export default function LeadForm({ lang, topic, helpOptions }: { lang: Lang; top
         </div>
       </div>
 
-      <div className="field">
-        <label htmlFor="hulp">{f.help}</label>
-        <select className="in" id="hulp" name="hulp" required defaultValue={topic ?? ""}>
-          <option value="" disabled>
-            {f.chooseService}
-          </option>
-          <option>{f.notSure}</option>
-          {helpOptions?.map((o) => <option key={o}>{o}</option>)}
-          {!helpOptions && categories.map((c) => (
-            <optgroup key={c.key} label={c[lang].title}>
-              {allServices
-                .filter((x) => x.cat === c.key)
-                .map((x) => (
-                  <option key={x.slug}>{x[lang].title}</option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
-      </div>
+      {mailTool ? (
+        <div className="field">
+          <label htmlFor="mailprogramma">{mailTool.label}</label>
+          <select className="in" id="mailprogramma" name="mailprogramma" required defaultValue="">
+            <option value="" disabled>
+              {f.choose}
+            </option>
+            {mailTool.options.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <div className="field">
+          <label htmlFor="hulp">{f.help}</label>
+          <select className="in" id="hulp" name="hulp" required defaultValue={topic ?? ""}>
+            <option value="" disabled>
+              {f.chooseService}
+            </option>
+            <option>{f.notSure}</option>
+            {categories.map((c) => (
+              <optgroup key={c.key} label={c[lang].title}>
+                {allServices
+                  .filter((x) => x.cat === c.key)
+                  .map((x) => (
+                    <option key={x.slug}>{x[lang].title}</option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div className="field">
         <label htmlFor="bericht">

@@ -81,6 +81,19 @@ const nl = {
       { title: "Cijfers in gewone taal", list: ["Omzet per mail en per flow", "Wat we testten en wat won", "Wat we volgende maand doen"] },
     ],
   },
+  why: {
+    h2: "Geen gewoon bureau",
+    lead: "Bij veel bureaus ben je één van de velen. Wij werken alsof we bij je in het team zitten.",
+    them: "Zo gaat het vaak",
+    us: "Zo doen wij het",
+    rows: [
+      ["Dezelfde sjabloon voor elke klant", "Mails gemaakt voor jouw merk"],
+      ["Een accountmanager ertussen", "Direct contact met de maker"],
+      ["Rapporten vol opens en kliks", "Omzet per mail, in gewone taal"],
+      ["Een maand lang alleen maar acties", "Mails met een reden om te openen"],
+      ["Jij levert de briefing aan", "Wij komen met het plan"],
+    ],
+  },
   how: {
     h2: "Van analyse tot vaste klant",
     lead: "Wij doen het werk. Jij geeft toegang, vertelt over je merk en keurt goed wat we maken.",
@@ -113,7 +126,8 @@ const nl = {
   start: {
     h2: "Laat ze terugkomen.",
     lead: "Vraag de gratis analyse aan. We bekijken je shop en je mails, en je hoort binnen twee werkdagen van ons.",
-    help: ["Alles rond e-mail", "Automatische mails (flows)", "Campagnes en nieuwsbrieven", "Overstappen naar Klaviyo"],
+    toolLabel: "Met welk mailprogramma werk je nu?",
+    tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Een ander programma", "Nog geen"],
   },
 };
 
@@ -196,6 +210,19 @@ const en: Retention = {
       { title: "Numbers in plain language", list: ["Revenue per email and per flow", "What we tested and what won", "What we'll do next month"] },
     ],
   },
+  why: {
+    h2: "Not your usual agency",
+    lead: "At many agencies you're one of many. We work as if we're part of your team.",
+    them: "How it often goes",
+    us: "How we do it",
+    rows: [
+      ["The same template for every client", "Emails made for your brand"],
+      ["An account manager in between", "Direct contact with the maker"],
+      ["Reports full of opens and clicks", "Revenue per email, in plain language"],
+      ["A whole month of nothing but discounts", "Emails with a reason to open"],
+      ["You write the brief", "We bring the plan"],
+    ],
+  },
   how: {
     h2: "From audit to loyal customer",
     lead: "We do the work. You give us access, tell us about your brand and approve what we make.",
@@ -228,7 +255,8 @@ const en: Retention = {
   start: {
     h2: "Bring them back.",
     lead: "Request the free audit. We look at your store and your emails, and you'll hear from us within two business days.",
-    help: ["Everything around email", "Automated emails (flows)", "Campaigns and newsletters", "Moving to Klaviyo"],
+    toolLabel: "Which email tool do you use now?",
+    tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Another tool", "None yet"],
   },
 };
 

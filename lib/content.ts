@@ -13,6 +13,7 @@ const nl = {
   nav: [
     { id: "mails", label: "De mails" },
     { id: "wat-je-krijgt", label: "Wat je krijgt" },
+    { id: "waarom", label: "Waarom Saint" },
     { id: "aanpak", label: "Aanpak" },
     { id: "vragen", label: "Vragen" },
   ],
@@ -110,6 +111,7 @@ const en: Content = {
   nav: [
     { id: "mails", label: "The emails" },
     { id: "wat-je-krijgt", label: "What you get" },
+    { id: "waarom", label: "Why Saint" },
     { id: "aanpak", label: "How it works" },
     { id: "vragen", label: "FAQ" },
   ],

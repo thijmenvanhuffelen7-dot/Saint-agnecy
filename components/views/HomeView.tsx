@@ -90,6 +90,31 @@ export default function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section id="waarom" className="r-why">
+        <div className="r-wrap">
+          <div className="how-head">
+            <h2 className="rise">{c.why.h2}</h2>
+            <p className="rise">{c.why.lead}</p>
+          </div>
+          <table className="versus rise">
+            <thead>
+              <tr>
+                <th scope="col">{c.why.them}</th>
+                <th scope="col">{c.why.us}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.why.rows.map(([them, us]) => (
+                <tr key={us}>
+                  <td>{them}</td>
+                  <td>{us}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="aanpak" className="r-how">
         <div className="r-wrap">
           <div className="how-head">
@@ -139,7 +164,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
               {site.email}
             </a>
           </div>
-          <LeadForm lang={lang} helpOptions={c.start.help} />
+          <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools }} />
         </div>
       </section>
     </div>

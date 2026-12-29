@@ -119,8 +119,18 @@ a.folder:hover { transform: translateY(-10px); }
 .acc-body { position: absolute; left: 32px; bottom: 32px; width: min(520px, 46vw); font-size: 20px; line-height: 1.5; opacity: 0; visibility: hidden; pointer-events: none; }
 .acc li.open .acc-body { opacity: 1; visibility: visible; transition: opacity 0.35s 0.25s; }
 
+/* waarom saint */
+.ret .r-why { background: var(--ink); color: var(--bg); padding: clamp(90px, 10vw, 160px) 0; }
+.versus { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.versus th, .versus td { padding: 24px clamp(16px, 2.6vw, 40px); vertical-align: top; line-height: 1.3; }
+.versus th { font-size: 18px; font-weight: 600; padding-top: 32px; }
+.versus td { font-size: clamp(18px, 1.9vw, 27px); }
+.versus tr > :first-child { background: #232327; color: #c9c7c2; }
+.versus tr > :last-child { background: var(--saint); color: #fff; font-weight: 600; }
+.versus tbody tr:last-child td { padding-bottom: 40px; }
+
 /* over */
-.ret .r-about { background: var(--ink); color: var(--bg); padding: clamp(90px, 10vw, 160px) 0; }
+.ret .r-about { background: var(--pale); padding: clamp(90px, 10vw, 160px) 0; }
 .about2 { display: grid; grid-template-columns: 5fr 7fr; gap: 50px; align-items: start; }
 .about2 h2 { max-width: 12ch; }
 .about-text { font-size: clamp(21px, 2.1vw, 32px); line-height: 1.38; margin-bottom: 40px; letter-spacing: -0.01em; }
