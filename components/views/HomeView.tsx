@@ -1,7 +1,7 @@
-import Carousel from "@/components/home/Carousel";
+import Inbox from "@/components/home/Inbox";
 import Mail from "@/components/home/Mail";
+import Services from "@/components/home/Services";
 import LeadForm from "@/components/LeadForm";
-import type { CSSProperties } from "react";
 import type { Lang } from "@/lib/i18n";
 import { pieces, showCases, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
@@ -15,62 +15,47 @@ function Title({ parts, as: Tag = "h2" }: { parts: string[]; as?: "h1" | "h2" })
   );
 }
 
-// De halo van Saint: een ring die boven iets zweeft.
-function Halo() {
-  return (
-    <svg className="halo" viewBox="0 0 200 72" aria-hidden>
-      <ellipse cx="100" cy="36" rx="86" ry="22" fill="none" stroke="currentColor" strokeWidth="13" transform="rotate(-7 100 36)" />
-    </svg>
-  );
-}
-
 export default function HomeView({ lang }: { lang: Lang }) {
   const c = retention[lang];
   return (
     <div className="ret">
       <section id="top" className="r-hero">
+        <div className="ring" aria-hidden />
         <div className="wrap">
-          <div>
-            <Title as="h1" parts={c.hero.h1} />
-            <p className="r-lead">{c.hero.p}</p>
-            <div className="r-actions">
-              <a href="#start" className="r-btn">
-                {c.hero.cta}
-              </a>
-              <a href={showWork ? "#werk" : "#aanpak"} className="r-link">
-                {showWork ? c.hero.work : c.hero.how}
-              </a>
+          <div className={showWork ? "win" : "win solo"}>
+            <div className="win-bar">
+              <b>{c.hero.window}</b>
+              <i aria-hidden />
+              <i aria-hidden />
+              <i aria-hidden />
             </div>
+            <div className="win-text">
+              <p className="win-row">
+                <span>{c.hero.to}</span> {c.hero.toValue}
+              </p>
+              <Title as="h1" parts={c.hero.h1} />
+              <p className="r-lead">{c.hero.p}</p>
+              <div className="r-actions">
+                <a href="#start" className="r-btn">
+                  {c.hero.cta}
+                </a>
+                <a href={showWork ? "#werk" : "#aanpak"} className="r-link">
+                  {showWork ? c.hero.work : c.hero.how}
+                </a>
+              </div>
+            </div>
+            {showWork && <Inbox lang={lang} label={c.hero.pick} />}
           </div>
-          {showWork && (
-            <div className="reel" aria-hidden>
-              {[0, 1].map((col) => {
-                const set = pieces.filter((_, i) => i % 2 === col);
-                return (
-                  <div key={col} className="reel-col">
-                    {[...set, ...set].map((p, i) => (
-                      <img key={i} src={`/werk/${p.file}.webp`} width={p.w} height={p.h} alt="" />
-                    ))}
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
       </section>
 
       {showWork && (
         <section id="werk" className="r-work">
-          <Carousel
-            prev={c.work.prev}
-            next={c.work.next}
-            head={
-              <>
-                <Title parts={c.work.h2} />
-                <p className="r-lead rise">{c.work.lead}</p>
-              </>
-            }
-          >
+          <div className="wrap r-mid">
+            <Title parts={c.work.h2} />
+            <p className="r-lead rise">{c.work.lead}</p>
+          </div>
+          <ul className="work">
             {pieces
               .filter((p) => !p[lang].story)
               .map((p) => (
@@ -80,28 +65,17 @@ export default function HomeView({ lang }: { lang: Lang }) {
                   <p>{p[lang].shop}</p>
                 </li>
               ))}
-          </Carousel>
+          </ul>
         </section>
       )}
 
       <section id="waarom" className="r-why">
         <div className="wrap">
-          <div className="why-top">
+          <div className="r-mid">
             <Title parts={c.why.h2} />
             <p className="r-lead rise">{c.why.lead}</p>
           </div>
-          <ul className="wishes">
-            {c.why.list.map((l, i) => (
-              <li key={l.name} className="rise" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
-                <label>
-                  <input type="checkbox" name="wensen" value={l.name} form="analyse" aria-label={l.name} />
-                  <Halo />
-                  <strong>{l.name}</strong>
-                  <span>{l.body}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
+          <Services list={c.why.list} v={c.visual} />
         </div>
       </section>
 
@@ -158,14 +132,19 @@ export default function HomeView({ lang }: { lang: Lang }) {
       )}
 
       <section id="aanpak" className="r-how">
-        <div className="wrap">
-          <Title parts={c.how.h2} />
-          <ol className="stairs">
-            {c.how.steps.map((s, i) => (
-              <li key={s.name} className="rise" style={{ "--i": i, transitionDelay: `${i * 0.12}s` } as CSSProperties}>
+        <div className="wrap r-two">
+          <div className="how-top">
+            <Title parts={c.how.h2} />
+            <p className="r-lead rise">{c.how.lead}</p>
+            <a href="#start" className="r-btn rise">
+              {c.hero.cta}
+            </a>
+          </div>
+          <ol className="steps">
+            {c.how.steps.map((s) => (
+              <li key={s.name} className="rise">
                 <h3>{s.name}</h3>
                 <p>{s.body}</p>
-                {i === c.how.steps.length - 1 && <Halo />}
               </li>
             ))}
           </ol>
@@ -186,7 +165,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools, wishLabel: c.start.wishLabel }} />
+          <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools }} />
         </div>
       </section>
     </div>

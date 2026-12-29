@@ -9,10 +9,14 @@ const nl = {
     cta: "Gratis analyse aanvragen",
     work: "Bekijk portfolio",
     how: "Zo werkt het",
+    window: "Nieuw bericht",
+    to: "Aan:",
+    toValue: "jouw Shopify-webshop",
+    pick: "Kies een mail",
   },
   why: {
     h2: ["Wat we voor", "je doen"],
-    lead: "Tik aan wat jij mist. Dat nemen we mee in je analyse.",
+    lead: "Van de eerste aanmelding tot de volgende bestelling.",
     list: [
       { name: "Automatische mails", body: "Een welkomstmail, een herinnering bij een verlaten winkelwagen en mails na de aankoop." },
       { name: "Nieuwsbrieven", body: "Een vaste planning met je acties en nieuwe producten." },
@@ -22,11 +26,25 @@ const nl = {
       { name: "Testen en rapporteren", body: "We testen de mails. Jij ziet elke maand de cijfers." },
     ],
   },
+  visual: {
+    flows: [
+      ["Aangemeld", "Meteen", "Welkomstmail"],
+      ["Winkelwagen verlaten", "1 uur later", "Herinnering"],
+      ["Besteld", "2 weken later", "Past hierbij"],
+    ],
+    days: ["ma", "di", "wo", "do", "vr", "za", "zo"],
+    pop: ["10% op je eerste bestelling", "Je e-mailadres", "Stuur mij de code"],
+    groups: [
+      ["Nieuwe klant", "Welkom"],
+      ["Vaste klant", "Als eerste de nieuwe collectie"],
+      ["Lang niet besteld", "Dit is er nieuw"],
+    ],
+    test: ["Onze kerstsale is begonnen", "30% korting, alleen tot kerst"],
+    picked: "Gekozen",
+  },
   work: {
     h2: ["Ons", "portfolio"],
-    lead: "Klik op een mail om hem helemaal te zien. De merknamen zijn vervaagd.",
-    prev: "Vorige mails",
-    next: "Volgende mails",
+    lead: "Klik op een mail om hem helemaal te zien. De merknamen hebben we weggehaald.",
     open: "Bekijk de mail",
     close: "Sluiten",
     cta: "Zo'n mail voor jouw shop",
@@ -40,6 +58,7 @@ const nl = {
   reviews: { h2: ["Wat klanten", "zeggen."] },
   how: {
     h2: ["Zo gaan", "we te werk"],
+    lead: "Het begint met een gratis analyse. Pas daarna beslis je of je verder wilt.",
     steps: [
       { name: "Analyse", body: "We bekijken je mails en je shop. Dat is gratis." },
       { name: "Voorstel", body: "Je krijgt een plan met een vast bedrag per maand." },
@@ -57,7 +76,6 @@ const nl = {
       { q: "Zie ik een mail voordat hij weggaat?", a: "Ja. Er gaat niets weg zonder jouw akkoord." },
     ],
     toolLabel: "Mailprogramma nu",
-    wishLabel: "Mist nog",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Een ander programma", "Nog geen"],
   },
 };
@@ -71,10 +89,14 @@ const en: Retention = {
     cta: "Request a free audit",
     work: "See portfolio",
     how: "How it works",
+    window: "New message",
+    to: "To:",
+    toValue: "your Shopify store",
+    pick: "Choose an email",
   },
   why: {
     h2: ["What we do", "for you"],
-    lead: "Tap what you're missing. We'll include it in your audit.",
+    lead: "From the first sign-up to the next order.",
     list: [
       { name: "Automated emails", body: "A welcome email, an abandoned cart reminder and emails after the purchase." },
       { name: "Newsletters", body: "A fixed schedule with your offers and new products." },
@@ -84,11 +106,25 @@ const en: Retention = {
       { name: "Testing and reporting", body: "We test the emails. You see the numbers every month." },
     ],
   },
+  visual: {
+    flows: [
+      ["Signed up", "Right away", "Welcome email"],
+      ["Left a cart", "1 hour later", "Reminder"],
+      ["Ordered", "2 weeks later", "Goes well with"],
+    ],
+    days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    pop: ["10% off your first order", "Your email address", "Send me the code"],
+    groups: [
+      ["New customer", "Welcome"],
+      ["Regular customer", "First look at the new collection"],
+      ["No recent order", "Here's what's new"],
+    ],
+    test: ["Our Christmas sale is on", "30% off, only until Christmas"],
+    picked: "Chosen",
+  },
   work: {
     h2: ["Our", "portfolio"],
-    lead: "Click an email to see it in full. Brand names are blurred.",
-    prev: "Previous emails",
-    next: "Next emails",
+    lead: "Click an email to see it in full. We removed the brand names.",
     open: "View the email",
     close: "Close",
     cta: "Emails like this for you",
@@ -102,6 +138,7 @@ const en: Retention = {
   reviews: { h2: ["What clients", "say."] },
   how: {
     h2: ["How we", "work"],
+    lead: "It starts with a free audit. You decide after that if you want to continue.",
     steps: [
       { name: "Audit", body: "We look at your emails and your store. This is free." },
       { name: "Proposal", body: "You get a plan with a fixed monthly fee." },
@@ -119,7 +156,6 @@ const en: Retention = {
       { q: "Do I see an email before it's sent?", a: "Yes. Nothing is sent without your approval." },
     ],
     toolLabel: "Current email tool",
-    wishLabel: "Missing",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Another tool", "None yet"],
   },
 };
