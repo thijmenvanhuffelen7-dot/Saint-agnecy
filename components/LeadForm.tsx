@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?: string; mailTool?: { label: string; options: string[] } }) {
+export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?: string; mailTool?: { label: string; options: string[]; wishLabel: string } }) {
   const f = t(lang).form;
   const [status, setStatus] = useState<Status>("idle");
   const doneRef = useRef<HTMLDivElement>(null);
@@ -17,14 +17,17 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
     naam: f.name,
     email: f.email,
     webshop: f.shop,
-    ...(mailTool ? { mailprogramma: mailTool.label } : { telefoon: f.phone, platform: f.platform, omzet: f.revenue, hulp: f.help }),
+    ...(mailTool ? { mailprogramma: mailTool.label, wensen: mailTool.wishLabel } : { telefoon: f.phone, platform: f.platform, omzet: f.revenue, hulp: f.help }),
     bericht: f.message,
   };
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries()) as Record<string, string>;
+    // De aangetikte punten staan buiten het formulier, maar horen erbij via form="analyse".
+    if (mailTool) data.wensen = fd.getAll("wensen").join(", ");
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -84,7 +87,7 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
   );
 
   return (
-    <form onSubmit={onSubmit} className="form">
+    <form id="analyse" onSubmit={onSubmit} className="form">
       {/* Honeypot tegen spam */}
       <div className="hp" aria-hidden>
         <label htmlFor="website">{f.honeypot}</label>

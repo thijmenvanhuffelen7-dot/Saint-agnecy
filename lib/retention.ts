@@ -7,12 +7,14 @@ const nl = {
     h1: ["Klanten die", "terugkomen."],
     p: "Wij bouwen en beheren de e‑mailmarketing van Shopify-webshops. Van welkomstmail tot de volgende bestelling.",
     cta: "Gratis analyse aanvragen",
+    alts: ["Zak koffie op een houten tafel", "Gebreide trui aan een hanger", "Flesje serum op roze steen", "Stapel truien op een kruk"],
     work: "Bekijk het werk",
     how: "Zo werkt het",
   },
   why: {
     h2: ["Een korting op vrijdag", "is geen plan."],
-    list: ["Automatische mails", "Campagnes en nieuwsbrieven", "Tekst en ontwerp", "Pop-ups en formulieren", "Groepen op koopgedrag", "Testen en rapporteren"],
+    lead: "Tik aan wat jij mist. Dat nemen we mee in je analyse.",
+    list: ["Automatische mails", "Nieuwsbrieven", "Tekst en ontwerp", "Pop-ups en formulieren", "Groepen op koopgedrag", "Testen en rapporteren"],
   },
   work: {
     h2: ["Mails die je", "wél opent."],
@@ -41,6 +43,7 @@ const nl = {
     h2: ["Zullen we eens", "meekijken?"],
     lead: "Je hoort binnen twee werkdagen van ons.",
     toolLabel: "Mailprogramma nu",
+    wishLabel: "Mist nog",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Een ander programma", "Nog geen"],
   },
 };
@@ -52,12 +55,14 @@ const en: Retention = {
     h1: ["Customers who", "come back."],
     p: "We build and run email marketing for Shopify stores. From the welcome email to the next order.",
     cta: "Request a free audit",
+    alts: ["Bag of coffee on a wooden table", "Knitted jumper on a hanger", "Bottle of serum on pink stone", "Stack of jumpers on a stool"],
     work: "See the work",
     how: "How it works",
   },
   why: {
     h2: ["A discount on Friday", "is not a plan."],
-    list: ["Automated emails", "Campaigns and newsletters", "Copy and design", "Pop-ups and forms", "Groups by buying behaviour", "Testing and reporting"],
+    lead: "Tap what you're missing. We'll include it in your audit.",
+    list: ["Automated emails", "Newsletters", "Copy and design", "Pop-ups and forms", "Groups by buying behaviour", "Testing and reporting"],
   },
   work: {
     h2: ["Emails you'd", "actually open."],
@@ -86,6 +91,7 @@ const en: Retention = {
     h2: ["Shall we", "take a look?"],
     lead: "You'll hear from us within two business days.",
     toolLabel: "Current email tool",
+    wishLabel: "Missing",
     tools: ["Klaviyo", "Shopify Email", "Mailchimp", "Another tool", "None yet"],
   },
 };

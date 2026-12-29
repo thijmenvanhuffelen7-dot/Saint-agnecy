@@ -76,7 +76,7 @@ h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.
 }
 .btn .ar { transition: transform 0.35s var(--ease); }
 .btn:hover .ar { transform: translate(3px, -3px); }
-.btn.o { color: var(--bg); background: var(--ink); box-shadow: 0 14px 30px -14px rgba(10, 10, 10, 0.55); }
+.btn.o { color: var(--bg); background: var(--ink); }
 .btn.o::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--saint); transition: transform 0.4s var(--ease); flex: none; }
 .btn.o .ar { display: none; }
 .btn.o:hover { transform: translateY(-2px); }
@@ -90,7 +90,7 @@ h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.
 .link:hover .ar { transform: translate(2px, -2px); }
 
 /* header */
-.nav { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line-2); }
+.nav { position: sticky; top: 0; z-index: 30; background: var(--bg); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
 .desk > ul { display: flex; gap: 34px; font-size: 16px; color: var(--ink-2); }
 .desk > ul > li > a { position: relative; transition: color 0.2s; display: inline-flex; align-items: center; gap: 6px; padding: 30px 0; }
@@ -105,7 +105,8 @@ h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.
 .mob summary span { width: 18px; height: 1.6px; background: var(--ink); transition: transform 0.3s var(--ease); }
 .mob[open] summary span:first-child { transform: translateY(3.3px) rotate(45deg); }
 .mob[open] summary span:last-child { transform: translateY(-3.3px) rotate(-45deg); }
-.mob-panel { position: fixed; left: 12px; right: 12px; top: 74px; max-height: calc(100svh - 90px); overflow: auto; background: var(--surface); border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px rgba(10, 10, 10, 0.4); padding: 22px; display: grid; gap: 20px; }
+.mob-panel { position: fixed; left: 18px; right: 18px; top: 74px; max-height: calc(100svh - 90px); overflow: auto; background: var(--surface); border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px rgba(10, 10, 10, 0.4); padding: 22px; display: grid; gap: 20px; }
+.mob:not([open]) .mob-panel { display: none; }
 .mob-panel ul { display: grid; gap: 8px; font-size: 16px; }
 .mob-panel .mob-main { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.02em; font-size: 30px; line-height: 1; gap: 6px; }
 .logo { display: inline-flex; align-items: flex-start; white-space: nowrap; font-family: var(--font-archivo); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: 26px; line-height: 0.9; letter-spacing: -0.01em; }
@@ -235,7 +236,7 @@ footer { padding: 90px 0 0; overflow: hidden; }
 .foot ul { display: grid; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .foot ul.two { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .foot ul a:hover { color: var(--ink); }
-.legal { margin-top: 60px; padding: 22px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.legal { margin-top: 60px; padding: 22px 0; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 .legal span + span { margin-left: 18px; }
 .huge {
   display: flex; align-items: flex-start; font-family: var(--font-archivo); font-weight: 800; font-stretch: 72%; text-transform: uppercase;

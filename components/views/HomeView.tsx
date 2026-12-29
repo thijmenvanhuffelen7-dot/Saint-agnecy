@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Mail from "@/components/home/Mail";
 import LeadForm from "@/components/LeadForm";
+import type { CSSProperties } from "react";
 import type { Lang } from "@/lib/i18n";
 import { pieces, showWork } from "@/lib/portfolio";
 import { retention } from "@/lib/retention";
@@ -13,11 +15,28 @@ function Title({ parts, as: Tag = "h2" }: { parts: string[]; as?: "h1" | "h2" })
   );
 }
 
+// De halo van Saint: een ring die boven iets zweeft.
+function Halo({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`halo ${className}`} viewBox="0 0 200 72" aria-hidden>
+      <ellipse cx="100" cy="36" rx="86" ry="22" fill="none" stroke="currentColor" strokeWidth="13" transform="rotate(-7 100 36)" />
+    </svg>
+  );
+}
+
+// Beelden in de opening. x, y en w zeggen waar de halo boven het product hangt (procenten van de foto).
+const shots = [
+  { file: "koffie", x: 53, y: 37, w: 38 },
+  { file: "trui", x: 50, y: 14, w: 34 },
+  { file: "serum", x: 49, y: 22, w: 30 },
+  { file: "truien", x: 50, y: 30, w: 44 },
+];
+
 // Envelop met een halo: het teken van Saint.
 function Envelope() {
   return (
     <svg className="envelope" viewBox="0 0 420 380" aria-hidden>
-      <g className="halo">
+      <g className="float">
         <ellipse cx="214" cy="54" rx="92" ry="27" fill="none" stroke="var(--saint)" strokeWidth="15" transform="rotate(-9 214 54)" />
       </g>
       <g transform="rotate(-4 210 240)">
@@ -40,14 +59,26 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <section id="top" className="r-hero">
         <div className="wrap">
           <Title as="h1" parts={c.hero.h1} />
-          <p className="r-hero-txt">{c.hero.p}</p>
-          <div className="r-actions">
-            <a href="#start" className="r-btn">
-              {c.hero.cta}
-            </a>
-            <a href={showWork ? "#werk" : "#aanpak"} className="r-link">
-              {showWork ? c.hero.work : c.hero.how}
-            </a>
+          <div className="r-intro">
+            <p>{c.hero.p}</p>
+            <div className="r-actions">
+              <a href="#start" className="r-btn">
+                {c.hero.cta}
+              </a>
+              <a href={showWork ? "#werk" : "#aanpak"} className="r-link">
+                {showWork ? c.hero.work : c.hero.how}
+              </a>
+            </div>
+          </div>
+          <div className="shots">
+            {shots.map((s, i) => (
+              <div key={s.file} className="shot" style={{ "--x": `${s.x}%`, "--y": `${s.y}%`, "--w": `${s.w}%`, "--i": i } as CSSProperties}>
+                <div className="shot-img">
+                  <Image src={`/beeld/${s.file}.webp`} alt={c.hero.alts[i]} width={900} height={1200} sizes="(max-width: 640px) 50vw, 310px" priority />
+                </div>
+                <Halo />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -74,15 +105,18 @@ export default function HomeView({ lang }: { lang: Lang }) {
 
       <section id="waarom" className="r-why">
         <div className="wrap">
-          <Title parts={c.why.h2} />
-          <ul className="checks rise">
-            {c.why.list.map((l) => (
-              <li key={l}>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden>
-                  <circle cx="10" cy="10" r="10" fill="#fff" />
-                  <path d="M6 10.4l2.7 2.6L14 7.6" fill="none" stroke="var(--saint)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                {l}
+          <div className="why-top">
+            <Title parts={c.why.h2} />
+            <p className="r-lead rise">{c.why.lead}</p>
+          </div>
+          <ul className="wishes">
+            {c.why.list.map((l, i) => (
+              <li key={l} className="rise" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+                <label>
+                  <input type="checkbox" name="wensen" value={l} form="analyse" />
+                  <Halo />
+                  <span>{l}</span>
+                </label>
               </li>
             ))}
           </ul>
@@ -143,15 +177,13 @@ export default function HomeView({ lang }: { lang: Lang }) {
 
       <section id="aanpak" className="r-how">
         <div className="wrap">
-          <div className="how-top">
-            <Title parts={c.how.h2} />
-            <Envelope />
-          </div>
-          <ol className="r-steps rise">
-            {c.how.steps.map((s) => (
-              <li key={s.name}>
+          <Title parts={c.how.h2} />
+          <ol className="stairs">
+            {c.how.steps.map((s, i) => (
+              <li key={s.name} className="rise" style={{ "--i": i, transitionDelay: `${i * 0.12}s` } as CSSProperties}>
                 <h3>{s.name}</h3>
                 <p>{s.body}</p>
+                {i === c.how.steps.length - 1 && <Halo />}
               </li>
             ))}
           </ol>
@@ -163,8 +195,9 @@ export default function HomeView({ lang }: { lang: Lang }) {
           <div>
             <Title parts={c.start.h2} />
             <p className="r-lead rise">{c.start.lead}</p>
+            <Envelope />
           </div>
-          <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools }} />
+          <LeadForm lang={lang} mailTool={{ label: c.start.toolLabel, options: c.start.tools, wishLabel: c.start.wishLabel }} />
         </div>
       </section>
     </div>

@@ -33,7 +33,6 @@ export default function Header({ lang }: { lang: Lang }) {
               <span />
             </summary>
             <div className="mob-panel">
-              <p className="mega-h">{c.header.menu}</p>
               <ul className="mob-main">
                 {c.nav.map((item) => (
                   <li key={item.id}>
