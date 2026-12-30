@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { t } from "@/lib/content";
-import type { Lang } from "@/lib/i18n";
+import { privacyPath, type Lang } from "@/lib/i18n";
 import { allServices, categories } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -183,7 +183,9 @@ export default function LeadForm({ lang, topic, mailTool }: { lang: Lang; topic?
           {f.errorAfter}
         </p>
       ) : (
-        <p className="note">{f.note}</p>
+        <p className="note">
+          {f.note} <a href={privacyPath(lang)}>{f.privacy}</a>
+        </p>
       )}
     </form>
   );

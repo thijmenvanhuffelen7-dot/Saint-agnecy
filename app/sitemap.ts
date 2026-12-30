@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { home, servicePath, servicesPath } from "@/lib/i18n";
+import { home, privacyPath, servicePath, servicesPath } from "@/lib/i18n";
 import { allServices } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { nl: home("nl"), en: home("en"), priority: 1 },
     { nl: servicesPath("nl"), en: servicesPath("en"), priority: 0.8 },
     ...allServices.map((s) => ({ nl: servicePath("nl", s.slug), en: servicePath("en", s.slug), priority: 0.7 })),
+    { nl: privacyPath("nl"), en: privacyPath("en"), priority: 0.2 },
   ];
   const abs = (p: string) => `${site.url}${p === "/" ? "" : p}`;
   return pages.flatMap((p) =>
