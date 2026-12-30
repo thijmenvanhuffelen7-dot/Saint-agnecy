@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Floater from "@/components/Floater";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MenuCloser from "@/components/MenuCloser";
@@ -31,7 +30,7 @@ export function siteMetadata(lang: Lang): Metadata {
   };
 }
 
-export const siteViewport: Viewport = { themeColor: "#F2F0EB", colorScheme: "light" };
+export const siteViewport: Viewport = { themeColor: "#07080E", colorScheme: "dark" };
 
 export default function SiteShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const jsonLd = {
@@ -39,7 +38,6 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
     "@type": "ProfessionalService",
     name: site.name,
     url: site.url,
-    email: site.email,
     description: t(lang).meta.description,
     sameAs: [site.instagramUrl],
     areaServed: ["NL", "BE", "EU"],
@@ -57,7 +55,6 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />
-        <Floater lang={lang} />
         <Rise />
         <MenuCloser />
       </body>

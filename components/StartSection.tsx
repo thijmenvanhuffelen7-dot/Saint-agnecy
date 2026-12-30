@@ -10,13 +10,10 @@ export default function StartSection({ lang, topic }: { lang: Lang; topic?: stri
       <div className="wrap">
         <div className="cta-box">
           <div>
-            <p className="eyebrow star">{c.eyebrow}</p>
-            <h2>
-              {c.h2a} <em>{c.h2b}</em>
-            </h2>
+            <h2>{c.h2}</h2>
             <p className="lead">{c.lead}</p>
             <p className="mailto">
-              {c.mail} <a href={`mailto:${site.email}`}>{site.email}</a>
+              {c.mail} <a href={`mailto:${site.email}`}>{lang === "nl" ? "e-mail" : "email"}</a>
             </p>
           </div>
           <LeadForm lang={lang} topic={topic} />
