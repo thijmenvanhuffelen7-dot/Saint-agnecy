@@ -149,6 +149,8 @@ footer { padding: 90px 0 0; overflow: hidden; }
 .foot ul.two { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .foot ul a:hover { color: var(--ink); }
 .legal { margin-top: 60px; padding: 22px 0; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.note a, .legal a { text-decoration: underline; text-underline-offset: 3px; }
+.note a:hover, .legal a:hover { color: var(--ink); }
 .legal span + span { margin-left: 18px; }
 .huge {
   display: flex; align-items: flex-start; font-family: var(--font-archivo); font-weight: 800; font-stretch: 72%; text-transform: uppercase;
@@ -187,6 +189,18 @@ h2.small { font-size: 40px; margin-bottom: 28px; }
 .related a p { color: var(--muted); font-size: 15px; }
 
 /* inkomst bij scrollen */
+/* privacyverklaring */
+.doc { padding-top: 72px; }
+.doc .wrap > * { max-width: 720px; }
+.doc h1 { font-size: clamp(38px, 6vw, 76px); }
+.doc .lead { margin-top: 24px; }
+.doc h2 { margin: 52px 0 14px; font-size: 28px; line-height: 1.15; }
+.doc .wrap > div p + p, .doc ul { margin-top: 14px; }
+.doc .wrap > div p, .doc li { color: var(--ink-2); line-height: 1.65; }
+.doc ul { padding-left: 20px; list-style: disc; display: grid; gap: 8px; }
+.doc a { color: #aab2ff; text-decoration: underline; text-underline-offset: 4px; }
+.doc-date { margin-top: 52px; font-size: 15px; color: var(--muted); }
+
 @media (prefers-reduced-motion: no-preference) {
   .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
   .js .rise.in { opacity: 1; transform: none; }

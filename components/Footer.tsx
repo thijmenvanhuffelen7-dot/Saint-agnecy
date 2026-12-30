@@ -1,5 +1,6 @@
 import { t } from "@/lib/content";
-import { home, servicesPath, type Lang } from "@/lib/i18n";
+import { home, privacyPath, servicesPath, type Lang } from "@/lib/i18n";
+import { privacy } from "@/lib/privacy";
 import { site } from "@/lib/site";
 import Arrow from "./Arrow";
 import Logo from "./Logo";
@@ -56,6 +57,9 @@ export default function Footer({ lang }: { lang: Lang }) {
             © {new Date().getFullYear()} Saint Agency. {c.footer.rights}
           </p>
           <p>
+            <span>
+              <a href={privacyPath(lang)}>{privacy[lang].title}</a>
+            </span>
             <span>KvK {site.kvk}</span>
             <span>
               {c.footer.vat} {site.btw}
