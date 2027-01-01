@@ -95,7 +95,8 @@ html[lang="en"] .r-hero h1 { font-size: clamp(44px, 4.9vw, 70px); }
 .v-ab em { position: absolute; right: 12px; top: -12px; padding: 4px 11px; border-radius: 999px; background: var(--saint); color: #fff; font-size: 13px; }
 
 /* portfolio */
-.work { width: min(1260px, calc(100% - 48px)); margin: 60px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.work { width: min(1260px, calc(100% - 48px)); margin: 60px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 20px; }
+.work li { flex: 0 0 calc((100% - 60px) / 4); }
 .work li:nth-child(even) { margin-top: 56px; }
 .work h3 { margin-top: 20px; }
 .work li > p { font-size: 17px; color: var(--soft); }
@@ -206,7 +207,8 @@ body:has(.work-dialog[open]) { overflow: hidden; }
   .win-text { padding: 24px 12px 28px 28px; }
   .win { height: 600px; }
   .r-hero h1, html[lang="en"] .r-hero h1 { font-size: 5.8vw; }
-  .work { gap: 14px; }
+  .work { gap: 40px 14px; }
+  .work li { flex-basis: calc((100% - 42px) / 4); }
 }
 @media (max-width: 700px) {
   .ret { font-size: 17px; }
@@ -222,8 +224,8 @@ body:has(.work-dialog[open]) { overflow: hidden; }
   .ring { height: 190px; bottom: 50px; border-width: 13px; }
   .orbit { border: 0; }
   .orbit i { width: 46px; height: 26px; offset-path: ellipse(calc(50% - 6px) calc(50% - 6px) at 50% 50%); }
-  .work { --side: 18px; width: 100%; margin-top: 36px; padding: 0 var(--side); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--side); scrollbar-width: none; }
-  .work li { scroll-snap-align: start; }
+  .work { --side: 18px; width: 100%; margin-top: 36px; padding: 0 var(--side); flex-wrap: nowrap; justify-content: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--side); scrollbar-width: none; }
+  .work li { flex: 0 0 74%; scroll-snap-align: start; }
   .work li:nth-child(even) { margin-top: 0; }
   .bento { grid-template-columns: 1fr; gap: 12px; margin-top: 36px; }
   .bento li:nth-child(n) { grid-column: auto; }
