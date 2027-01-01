@@ -1,3 +1,4 @@
+import Calculator from "@/components/home/Calculator";
 import Effects from "@/components/home/Effects";
 import Inbox from "@/components/home/Inbox";
 import Mail from "@/components/home/Mail";
@@ -158,6 +159,36 @@ export default function HomeView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="prijzen" className="r-price">
+        <div className="wrap">
+          <div className="r-mid">
+            <Title parts={c.price.h2} />
+            <p className="r-lead rise">{c.price.lead}</p>
+          </div>
+          <ul className="plans">
+            {c.price.plans.map((p) => (
+              <li key={p.name} className="rise">
+                <h3>{p.name}</h3>
+                <p className="amount">
+                  <strong>{p.amount}</strong> {p.unit && <span>{p.unit}</span>}
+                </p>
+                <ul>
+                  {p.points.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <Calculator lang={lang} c={c.price.calc} />
+          <p className="price-cta rise">
+            <a href="#start" className="r-btn">
+              {c.hero.cta}
+            </a>
+          </p>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 // Teksten van de homepage (e-mail retention), per taal. Houd nl en en gelijk van opbouw.
 // Koppen bestaan uit twee delen, die elk op een eigen regel kunnen staan.
 import type { Lang } from "./i18n";
+import { euro, prices } from "./prices";
 
 const nl = {
   hero: {
@@ -60,17 +61,50 @@ const nl = {
     h2: ["Zo gaan", "we te werk"],
     lead: "Het begint met een gratis analyse. Pas daarna beslis je of je verder wilt.",
     steps: [
-      { name: "Analyse", body: "We bekijken je mails en je shop. Dat is gratis." },
-      { name: "Voorstel", body: "Je krijgt een plan met een vast bedrag per maand." },
+      { name: "Analyse", body: "We bekijken je mails en je shop. Je krijgt gratis een korte video met wat je kunt verbeteren." },
+      { name: "Voorstel", body: "Je krijgt een plan voor je flows en campagnes, met de prijs erbij." },
       { name: "Bouwen", body: "We werken in jouw Klaviyo. Er gaat niets weg zonder jouw akkoord." },
       { name: "Verbeteren", body: "Je krijgt elke maand nieuwe mails en de cijfers erbij." },
     ],
+  },
+  price: {
+    h2: ["Wat", "het kost"],
+    lead: "Dit zijn de prijzen voor je e-mail, exclusief btw.",
+    plans: [
+      {
+        name: "Video-analyse",
+        amount: "Gratis",
+        unit: "",
+        points: ["Een video van 3 tot 5 minuten", "De drie dingen die je de meeste omzet kosten", "Hoe je ze oplost"],
+      },
+      {
+        name: "Flows bouwen",
+        amount: euro(prices.flows, "nl"),
+        unit: "eenmalig",
+        points: ["Welkomstmail, verlaten winkelwagen en mails na de aankoop", "Tekst en ontwerp", "Klaargezet in jouw Klaviyo"],
+      },
+      {
+        name: "Elke maand",
+        amount: euro(prices.month, "nl"),
+        unit: `per maand + ${prices.commission}% van je campagneomzet`,
+        points: [`Maximaal ${prices.campaigns} campagnes per maand`, "Beheer en verbetering van je flows", "Elke maand de cijfers", "Geen commissie over je flows"],
+      },
+    ],
+    calc: {
+      title: "Reken je maand uit",
+      label: "Omzet uit campagnes per maand",
+      fixed: "Vast bedrag",
+      commission: `${prices.commission}% commissie`,
+      total: "Samen per maand",
+      note: "Dit is een rekenvoorbeeld, geen belofte. We rekenen met de campagneomzet uit Klaviyo, zonder btw en retouren.",
+    },
   },
   start: {
     h2: ["Vraag je", "analyse aan"],
     lead: "Je hoort binnen twee werkdagen van ons.",
     faq: [
-      { q: "Wat kost het?", a: "De analyse is gratis. Daarna krijg je een voorstel met een vast bedrag per maand." },
+      { q: "Wat kost het?", a: `De analyse is gratis. Flows bouwen kost eenmalig ${euro(prices.flows, "nl")}. Daarna betaal je ${euro(prices.month, "nl")} per maand plus ${prices.commission}% van je campagneomzet. Alles exclusief btw.` },
+      { q: "Wat is campagneomzet?", a: "De omzet die Klaviyo koppelt aan de losse mails die we versturen, zoals een sale of een nieuwe collectie. Btw en retouren gaan eraf. Automatische mails (flows) tellen niet mee." },
       { q: "Met welk programma werken jullie?", a: "Met Klaviyo. Gebruik je nog iets anders, geef dat dan aan in het formulier." },
       { q: "Wat hebben jullie van mij nodig?", a: "Toegang tot je Shopify en Klaviyo, je logo en foto's van je producten." },
       { q: "Zie ik een mail voordat hij weggaat?", a: "Ja. Er gaat niets weg zonder jouw akkoord." },
@@ -140,17 +174,50 @@ const en: Retention = {
     h2: ["How we", "work"],
     lead: "It starts with a free audit. You decide after that if you want to continue.",
     steps: [
-      { name: "Audit", body: "We look at your emails and your store. This is free." },
-      { name: "Proposal", body: "You get a plan with a fixed monthly fee." },
+      { name: "Audit", body: "We look at your emails and your store. You get a short free video with what you can improve." },
+      { name: "Proposal", body: "You get a plan for your flows and campaigns, with the price." },
       { name: "Build", body: "We work in your Klaviyo. Nothing is sent without your approval." },
       { name: "Improve", body: "You get new emails every month, with the numbers." },
     ],
+  },
+  price: {
+    h2: ["What", "it costs"],
+    lead: "These are the prices for your email, excluding VAT.",
+    plans: [
+      {
+        name: "Video audit",
+        amount: "Free",
+        unit: "",
+        points: ["A video of 3 to 5 minutes", "The three things that cost you the most revenue", "How to fix them"],
+      },
+      {
+        name: "Building flows",
+        amount: euro(prices.flows, "en"),
+        unit: "one time",
+        points: ["Welcome email, abandoned cart and emails after the purchase", "Copy and design", "Set up in your Klaviyo"],
+      },
+      {
+        name: "Every month",
+        amount: euro(prices.month, "en"),
+        unit: `per month + ${prices.commission}% of your campaign revenue`,
+        points: [`Up to ${prices.campaigns} campaigns per month`, "Managing and improving your flows", "The numbers every month", "No commission on your flows"],
+      },
+    ],
+    calc: {
+      title: "Work out your month",
+      label: "Campaign revenue per month",
+      fixed: "Fixed fee",
+      commission: `${prices.commission}% commission`,
+      total: "Total per month",
+      note: "This is an example, not a promise. We use the campaign revenue from Klaviyo, without VAT and returns.",
+    },
   },
   start: {
     h2: ["Request", "your audit"],
     lead: "You'll hear from us within two business days.",
     faq: [
-      { q: "What does it cost?", a: "The audit is free. After that you get a proposal with a fixed monthly fee." },
+      { q: "What does it cost?", a: `The audit is free. Building flows costs ${euro(prices.flows, "en")} once. After that you pay ${euro(prices.month, "en")} per month plus ${prices.commission}% of your campaign revenue. All prices exclude VAT.` },
+      { q: "What is campaign revenue?", a: "The revenue Klaviyo links to the one-off emails we send, such as a sale or a new collection. VAT and returns are taken off. Automated emails (flows) don't count." },
       { q: "Which email tool do you use?", a: "Klaviyo. If you use something else, tell us in the form." },
       { q: "What do you need from me?", a: "Access to your Shopify and Klaviyo, your logo and photos of your products." },
       { q: "Do I see an email before it's sent?", a: "Yes. Nothing is sent without your approval." },

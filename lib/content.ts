@@ -16,6 +16,7 @@ const nl = {
     { id: "waarom", label: "Wat we doen" },
     ...(showCases ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "Werkwijze" },
+    { id: "prijzen", label: "Prijzen" },
   ],
   header: {
     allServices: "Andere diensten",
@@ -108,6 +109,7 @@ const en: Content = {
     { id: "waarom", label: "What we do" },
     ...(showCases ? [{ id: "cases", label: "Cases" }] : []),
     { id: "aanpak", label: "How we work" },
+    { id: "prijzen", label: "Pricing" },
   ],
   header: {
     allServices: "Other services",
