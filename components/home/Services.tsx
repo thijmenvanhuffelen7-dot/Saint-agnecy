@@ -22,17 +22,17 @@ export default function Services({ list, v }: { list: Retention["why"]["list"]; 
         <b key={d}>{d}</b>
       ))}
       {Array.from({ length: 14 }, (_, i) => {
-        const mail = { 1: crop("kerstsale", "2.5%"), 4: crop("sportset", "3%"), 8: crop("nachtkleding", "5%"), 11: crop("kasjmier", "1%") }[i];
+        const mail = { 1: crop("pufferjas", "6%"), 4: crop("parfum", "6%"), 8: crop("huidverzorging", "7%"), 11: crop("streetwear", "12%") }[i];
         return <i key={i} style={mail} className={mail && "full"} />;
       })}
     </div>,
     <div key="d" className="v-fan">
-      {["sportset", "kasjmier", "kerstsale"].map((f) => (
+      {["streetwear", "parfum", "huidverzorging"].map((f) => (
         <i key={f} style={crop(f, "0%")} />
       ))}
     </div>,
     <div key="p" className="v-pop">
-      <i style={crop("nachtkleding", "10%")} />
+      <i style={crop("nieuwe-collectie", "6%")} />
       <div>
         <strong>{v.pop[0]}</strong>
         <span>{v.pop[1]}</span>

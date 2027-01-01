@@ -1,4 +1,4 @@
-// Eerdere 11 mails, niet op de site. Terugzetten: afbeelding van /bewaard/werk naar /public/werk en de regel naar lib/portfolio.ts.
+// Eerdere 15 mails, niet op de site. Terugzetten: afbeelding van /bewaard/werk naar /public/werk en de regel naar lib/portfolio.ts.
 import type { Piece } from "@/lib/portfolio";
 
 export const pieces: Piece[] = [
@@ -84,5 +84,25 @@ export const pieces: Piece[] = [
         choices: ["Choose by budget, from under €25 to over €50", "The discount only comes after the gift ideas", "The terms are simply in the email"],
       },
     },
+  },
+  {
+    file: "kerstsale", w: 800, h: 4429,
+    nl: { type: "Kerstsale", shop: "Herenkleding", why: "De korting staat bovenaan. Daaronder vier cadeaus, elk met prijs en een eigen knop." },
+    en: { type: "Christmas sale", shop: "Menswear", why: "The discount is at the top. Below it are four gifts, each with a price and its own button." },
+  },
+  {
+    file: "nachtkleding", w: 800, h: 6830,
+    nl: { type: "Lookbook", shop: "Nachtkleding", why: "Vier sets, elk met een eigen naam en foto's. Je klikt meteen door naar de set die je mooi vindt." },
+    en: { type: "Lookbook", shop: "Sleepwear", why: "Four sets, each with its own name and photos. You click straight through to the set you like." },
+  },
+  {
+    file: "sportset", w: 800, h: 4619,
+    nl: { type: "Nieuwe collectie", shop: "Sportkleding", why: "De mail gaat over één nieuwe set. Onderaan staan twee sets die erbij passen." },
+    en: { type: "New collection", shop: "Activewear", why: "The email is about one new set. Two matching sets are at the bottom." },
+  },
+  {
+    file: "kasjmier", w: 800, h: 7637,
+    nl: { type: "Productlancering", shop: "Truien", why: "Eerst drie nieuwe truien met hun kleuren, daarna de rest van de collectie." },
+    en: { type: "Product launch", shop: "Knitwear", why: "First three new jumpers with their colours, then the rest of the collection." },
   },
 ];

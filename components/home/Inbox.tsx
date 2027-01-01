@@ -6,7 +6,7 @@ import { pieces } from "@/lib/portfolio";
 
 // De mail in het venster van de opening. Met de knoppen wissel je van mail.
 export default function Inbox({ lang, label }: { lang: Lang; label: string }) {
-  const [on, setOn] = useState(1);
+  const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(true);
 
   // Wisselt vanzelf van mail, tot iemand er zelf mee bezig gaat.
